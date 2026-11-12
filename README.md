@@ -11,7 +11,7 @@
 
 I’m building my career in technology by developing practical projects, strengthening my foundation in programming, logic, and software development.
 
-Currently, I’m focused on becoming a high-level software developer, with a strong interest in **Java**, **backend development**, **Artificial Intelligence**, and solutions that use technology to solve real-world problems.
+Currently, I’m focused on becoming a high-level software developer, with a strong interest in **backend development**, **Artificial Intelligence**, and solutions that use technology to solve real-world problems.
 
 ---
 
@@ -35,8 +35,6 @@ Currently, I’m focused on becoming a high-level software developer, with a str
 
 ### 🧠 What I Do
 
-- 💻 Learning and building with **Java**
-- 🧩 Practicing **Object-Oriented Programming**
 - 📚 Studying **Data Structures and Algorithms**
 - 🤖 Exploring **Artificial Intelligence**
 - ⚙️ Creating practical projects to solve real problems
