@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="232" viewBox="0 0 360 232" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity="0"/><stop offset=".5" stop-color="#58a6ff" stop-opacity=".09"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient>
+<clipPath id="cl"><rect x="1" y="1" width="358" height="230" rx="10"/></clipPath></defs>
+<style>
+.sh{animation:sh 5s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-200px)}60%,100%{transform:translateX(420px)}}
+.bd{animation:bd 3s ease-in-out infinite}@keyframes bd{50%{stroke:#58a6ff}}
+.st{animation:st 1.4s ease-in-out infinite}@keyframes st{50%{opacity:.35}}
+.ic{animation:ic 3s ease-in-out infinite}@keyframes ic{50%{stroke:#79c0ff}}
+</style>
+<rect x="1" y="1" width="358" height="230" rx="10" fill="#0d1117"/>
+<g clip-path="url(#cl)"><rect class="sh" x="0" y="0" width="140" height="232" fill="url(#sh)"/></g>
+<rect class="bd" x="1" y="1" width="358" height="230" rx="10" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<g class="ic" transform="translate(18 22)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="14" height="10" rx="2"/><path d="M8 4 V1"/><circle cx="5.5" cy="9" r="1.2"/><circle cx="10.5" cy="9" r="1.2"/></g>
+<text x="44" y="35" font-size="16.5" font-weight="600" fill="#58a6ff">vigia-passagens</text>
+<g fill="#6e7681"><circle cx="338" cy="24" r="1.4"/><circle cx="343" cy="24" r="1.4"/><circle cx="338" cy="29" r="1.4"/><circle cx="343" cy="29" r="1.4"/><circle cx="338" cy="34" r="1.4"/><circle cx="343" cy="34" r="1.4"/></g>
+<text x="18" y="64" font-size="13" fill="#c9d1d9">Monitora preços de passagens aéreas</text><text x="18" y="83" font-size="13" fill="#c9d1d9">24h e avisa no Telegram quando aparece</text><text x="18" y="102" font-size="13" fill="#c9d1d9">uma passagem barata.</text>
+<rect x="18" y="124" width="60" height="24" rx="12" fill="none" stroke="#30363d"/><text x="48" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">Python</text><rect x="84" y="124" width="102" height="24" rx="12" fill="none" stroke="#30363d"/><text x="135" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">Telegram Bot</text><rect x="192" y="124" width="53" height="24" rx="12" fill="none" stroke="#30363d"/><text x="218" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">Shell</text><rect x="251" y="124" width="46" height="24" rx="12" fill="none" stroke="#30363d"/><text x="274" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">Cron</text>
+<circle cx="24" cy="208" r="6" fill="#3572A5"/><text x="36" y="212.5" font-size="12.5" fill="#8b949e">Python</text>
+<g class="st"><text x="243" y="212.5" font-size="12.5" fill="#4ade80" text-anchor="end">🔔</text></g>
+<text x="342" y="212.5" font-size="12.5" fill="#4ade80" text-anchor="end">Monitorando 24h</text>
+</svg>
