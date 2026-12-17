@@ -63,10 +63,6 @@ Uno as duas áreas para criar software que ajuda pessoas a **se movimentar mais,
   </tr>
 </table>
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=PedroAlvimm&bg_color=0b2027&color=a7f3d0&line=4ade80&point=f97316&area=true&area_color=22d3ee&hide_border=true&title_color=4ade80" width="100%"/>
-</p>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PedroAlvimm/PedroAlvimm/output/pulse-dark.svg"/>
   <img alt="Pulso de contribuições" src="https://raw.githubusercontent.com/PedroAlvimm/PedroAlvimm/output/pulse.svg" width="100%"/>
