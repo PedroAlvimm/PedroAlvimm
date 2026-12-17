@@ -34,8 +34,8 @@ KPIS = [
     ("vigia", "VIGIA DE PASSAGENS", "24h", "monitoramento", "alertas no Telegram"),
     ("year", "GITHUB", None, "contribuições", "nos últimos 365 dias"),
 ]
-ABOUT = ["Construo aplicações web do banco de dados à interface e aplico IA em problemas reais.",
-         "Formado em Educação Física, curso Análise e Desenvolvimento de Sistemas na UCB."]
+ABOUT = ["Residente em IA e pós-graduando em Ciência de Dados e IA. Construo software com Python e ML.",
+         "Formado em Educação Física, estudante de Análise e Desenvolvimento de Sistemas na UCB."]
 PROJECTS = [
     ("verificaai", "RESIDÊNCIA EM IA", "VerificaAI",
      ["Checa informações em português com coleta,", "análise por NLP (BERTimbau) e trilha auditável."],
@@ -52,7 +52,8 @@ PROJECTS = [
 ]
 EDU = [
     ("Análise e Desenvolvimento de Sistemas", "Universidade Católica de Brasília", "Graduação em andamento.", "atual"),
-    ("Residência em IA", "Projetos aplicados", "VerificaAI e detecção de fake news, com NLP em português.", ""),
+    ("Residência em Inteligência Artificial", "Projetos aplicados", "VerificaAI e detecção de fake news, com NLP em português.", "atual"),
+    ("Pós-graduação em Ciência de Dados e IA", "Especialização", "Machine Learning, estatística e engenharia de dados.", "em andamento"),
     ("Educação Física", "Formação concluída", "Base em fisiologia, treino e movimento humano.", "concluído"),
 ]
 STACK = [
@@ -123,9 +124,9 @@ def hero(t):
  <g transform="translate(725 150)"><path d="{ecg}" fill="none" stroke="url(#ln)" stroke-width="2.2" stroke-linejoin="round" class="ecg"/></g>
 </g>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="none" stroke="{t["bd"]}"/>
-<g class="in"><text x="64" y="112" font-size="15" letter-spacing="3.5" fill="{t["ac"]}" font-weight="600">ENGENHEIRO DE SOFTWARE · BRASÍLIA</text></g>
+<g class="in"><text x="64" y="112" font-size="15" letter-spacing="3.5" fill="{t["ac"]}" font-weight="600">RESIDENTE EM IA · BRASÍLIA</text></g>
 <g class="in" style="animation-delay:.15s"><text x="62" y="178" font-size="60" font-family="{SERIF}" fill="{t["fg"]}">Pedro Alvim</text></g>
-<g class="in" style="animation-delay:.3s"><text x="64" y="220" font-size="18" fill="{t["mu"]}">Full stack de ponta a ponta · IA aplicada · formado em Educação Física</text></g>'''
+<g class="in" style="animation-delay:.3s"><text x="64" y="220" font-size="18" fill="{t["mu"]}">Python · Machine Learning · Desenvolvimento de Software</text></g>'''
     style = (".ring{transform-box:fill-box;transform-origin:center;animation:ring 4.8s ease-out infinite;opacity:0}"
              "@keyframes ring{0%{transform:scale(.4);opacity:.7}100%{transform:scale(5.5);opacity:0}}"
              ".core{animation:core 1.2s ease-in-out infinite}@keyframes core{50%{opacity:.45}}"

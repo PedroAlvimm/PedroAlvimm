@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img src="assets/hero.svg" width="100%" alt="Pedro Alvim — Engenheiro de Software, Brasília"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img src="assets/hero.svg" width="100%" alt="Pedro Alvim — Residente em IA, Brasília"></picture>
 </p>
 
 <p align="center">
