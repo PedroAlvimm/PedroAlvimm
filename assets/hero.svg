@@ -1,32 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-  <defs>
-    <clipPath id="typing"><rect x="0" y="0" width="0" height="40"><animate attributeName="width" values="0;290;290;0" keyTimes="0;.4;.9;1" dur="7s" repeatCount="indefinite"/></rect></clipPath>
-  </defs>
-  <style>
-    svg{--fg:#1f2328;--mu:#59636e;--bd:#d1d9e0;--ac:#0969da;--ok:#1a7f37}
-    @media (prefers-color-scheme:dark){svg{--fg:#e6edf3;--mu:#8b949e;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950}}
-    .fg{fill:var(--fg)}.mu{fill:var(--mu)}.ac{fill:var(--ac)}.ok{fill:var(--ok)}
-    .bd{fill:none;stroke:var(--bd)}
-    .line{stroke:var(--ac);stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.2s .3s ease-out forwards}
-    @keyframes draw{to{stroke-dashoffset:0}}
-    .in{animation:in .8s ease-out backwards}.d2{animation-delay:.25s}.d3{animation-delay:.5s}
-    @keyframes in{from{opacity:0}}
-    .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-    .dot{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.3}}
-  </style>
-
-  <rect class="bd" x="1" y="1" width="1198" height="198" rx="12"/>
-
-  <g class="in"><text class="fg" x="48" y="84" font-size="44" font-weight="700">Pedro Alvim</text></g>
-  <line class="line" x1="50" y1="102" x2="170" y2="102" stroke-width="3" stroke-linecap="round"/>
-  <g class="in d2"><text class="ac" x="48" y="138" font-size="22" font-weight="600">Full-Stack Software Engineer</text></g>
-  <g class="in d3"><text class="mu" x="48" y="170" font-size="16">APIs, aplicações web e IA aplicada  ·  Brasília, BR</text></g>
-
-  <g transform="translate(830 88)">
-    <g clip-path="url(#typing)">
-      <text y="22" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"><tspan class="ok">$</tspan><tspan class="fg"> npm run dev</tspan><tspan class="cur fg">▌</tspan></text>
-    </g>
-  </g>
-  <circle class="ok dot" cx="838" cy="140" r="4"/>
-  <text class="mu" x="850" y="145" font-size="14">ADS · Universidade Católica de Brasília</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><style>.in{animation:in .7s ease-out backwards}@keyframes in{from{opacity:0}}.ring{transform-box:fill-box;transform-origin:center;animation:ring 4.8s ease-out infinite;opacity:0}@keyframes ring{0%{transform:scale(.4);opacity:.7}100%{transform:scale(5.5);opacity:0}}.core{animation:core 1.2s ease-in-out infinite}@keyframes core{50%{opacity:.45}}.ecg{stroke-dasharray:640;stroke-dashoffset:640;animation:ecg 3.6s linear infinite}@keyframes ecg{0%{stroke-dashoffset:640}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-640}}</style>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1214"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+ <radialGradient id="gl" cx=".78" cy=".5" r=".35"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/><stop offset=".35" stop-color="#2dd4bf"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient>
+ <clipPath id="c"><rect x="1" y="1" width="1198" height="298" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+ <rect width="1200" height="300" fill="url(#bg)"/><rect width="1200" height="300" fill="url(#gl)"/>
+ <g transform="translate(935 150)"><circle cx="0" cy="0" r="20" fill="none" stroke="#2dd4bf" stroke-width="1.5" class="ring" style="animation-delay:0.0s"/><circle cx="0" cy="0" r="20" fill="none" stroke="#2dd4bf" stroke-width="1.5" class="ring" style="animation-delay:1.2s"/><circle cx="0" cy="0" r="20" fill="none" stroke="#2dd4bf" stroke-width="1.5" class="ring" style="animation-delay:2.4s"/><circle cx="0" cy="0" r="20" fill="none" stroke="#2dd4bf" stroke-width="1.5" class="ring" style="animation-delay:3.5999999999999996s"/><circle r="7" fill="#2dd4bf" class="core"/></g>
+ <g transform="translate(725 150)"><path d="M0 0 H120 L135 -14 L148 0 H170 L182 -62 L198 48 L212 0 H240 L252 -18 L264 0 H420" fill="none" stroke="url(#ln)" stroke-width="2.2" stroke-linejoin="round" class="ecg"/></g>
+</g>
+<rect x="1" y="1" width="1198" height="298" rx="14" fill="none" stroke="#30363d"/>
+<g class="in"><text x="64" y="112" font-size="15" letter-spacing="3.5" fill="#2dd4bf" font-weight="600">ENGENHEIRO DE SOFTWARE · BRASÍLIA</text></g>
+<g class="in" style="animation-delay:.15s"><text x="62" y="178" font-size="60" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" fill="#e6edf3">Pedro Alvim</text></g>
+<g class="in" style="animation-delay:.3s"><text x="64" y="220" font-size="18" fill="#8b949e">Full stack de ponta a ponta · IA aplicada · formado em Educação Física</text></g></svg>

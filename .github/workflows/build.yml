@@ -1,5 +1,5 @@
-# Atualiza assets/activity.svg (contribuições e linguagens reais) todo dia.
-name: Activity
+# Regera as peças do README (contribuições reais no KPI e no heatmap) todo dia.
+name: Build README
 
 on:
   schedule:
@@ -10,16 +10,16 @@ permissions:
   contents: write
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/activity.py "${{ github.repository_owner }}" assets/activity.svg
+      - run: python3 scripts/build.py "${{ github.repository_owner }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity.svg
-          git diff --cached --quiet || (git commit -m "Atualiza atividade" && git push)
+          git add assets
+          git diff --cached --quiet || (git commit -m "Atualiza README" && git push)
