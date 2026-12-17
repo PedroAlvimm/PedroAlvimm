@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#0c2420"/></linearGradient>
+    <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <style>
+    .r{fill:none;stroke-linecap:round;filter:url(#g);transform-origin:130px 165px;transform:rotate(-90deg)}
+    .a1{stroke-dasharray:0 600;animation:a1 2.5s ease-out forwards}
+    .a2{stroke-dasharray:0 500;animation:a2 2.5s .3s ease-out forwards}
+    .a3{stroke-dasharray:0 400;animation:a3 2.5s .6s ease-out forwards}
+    .a4{stroke-dasharray:0 300;animation:a4 2.5s .9s ease-out forwards}
+    @keyframes a1{to{stroke-dasharray:500 600}}
+    @keyframes a2{to{stroke-dasharray:390 500}}
+    @keyframes a3{to{stroke-dasharray:300 400}}
+    @keyframes a4{to{stroke-dasharray:170 300}}
+    .spin{animation:s 8s linear infinite;transform-origin:130px 165px}
+    @keyframes s{to{transform:rotate(360deg)}}
+    .hb{animation:hb 1s ease-in-out infinite;transform-origin:130px 165px}
+    @keyframes hb{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+    .l{opacity:0;animation:in .6s ease-out forwards}
+    @keyframes in{to{opacity:1}}
+    .k{font-size:13px;fill:#94a3b8}.v{font-size:18px;font-weight:700}
+  </style>
+  <rect x="1" y="1" width="478" height="298" rx="16" fill="url(#bg)" stroke="#2dd4bf" stroke-opacity=".45"/>
+  <text x="24" y="38" font-size="18" font-weight="700" fill="#ecfeff">Painel de Performance</text>
+
+  <circle cx="130" cy="165" r="95" fill="none" stroke="#123a37" stroke-width="10"/>
+  <circle cx="130" cy="165" r="78" fill="none" stroke="#123a37" stroke-width="10"/>
+  <circle cx="130" cy="165" r="61" fill="none" stroke="#123a37" stroke-width="10"/>
+  <circle cx="130" cy="165" r="44" fill="none" stroke="#123a37" stroke-width="10"/>
+  <circle class="r a1" cx="130" cy="165" r="95" stroke="#4ade80" stroke-width="10"/>
+  <circle class="r a2" cx="130" cy="165" r="78" stroke="#22d3ee" stroke-width="10"/>
+  <circle class="r a3" cx="130" cy="165" r="61" stroke="#facc15" stroke-width="10"/>
+  <circle class="r a4" cx="130" cy="165" r="44" stroke="#f97316" stroke-width="10"/>
+  <g class="spin"><circle cx="130" cy="58" r="3" fill="#a7f3d0"/></g>
+  <g class="hb"><path d="M130 180 C 100 160, 108 138, 122 142 C 127 143, 130 148, 130 150 C 130 148, 133 143, 138 142 C 152 138, 160 160, 130 180Z" fill="#f97316" filter="url(#g)"/></g>
+
+  <g class="l" style="animation-delay:1s"><rect x="262" y="68" width="10" height="10" rx="3" fill="#4ade80"/><text class="k" x="280" y="78">Formação</text><text class="v" x="280" y="100" fill="#4ade80">Educação Física</text></g>
+  <g class="l" style="animation-delay:1.3s"><rect x="262" y="122" width="10" height="10" rx="3" fill="#22d3ee"/><text class="k" x="280" y="132">Graduação</text><text class="v" x="280" y="154" fill="#22d3ee">ADS · UCB</text></g>
+  <g class="l" style="animation-delay:1.6s"><rect x="262" y="176" width="10" height="10" rx="3" fill="#facc15"/><text class="k" x="280" y="186">Foco</text><text class="v" x="280" y="208" fill="#facc15">IA + Saúde</text></g>
+  <g class="l" style="animation-delay:1.9s"><rect x="262" y="230" width="10" height="10" rx="3" fill="#f97316"/><text class="k" x="280" y="240">Pulso</text><text class="v" x="280" y="262" fill="#f97316">Treinando código</text></g>
+</svg>

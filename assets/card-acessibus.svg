@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="200" viewBox="0 0 580 200" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#0c2420"/></linearGradient></defs>
+<style>
+@keyframes glow{50%{stroke-opacity:.35}}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes ecg{from{stroke-dashoffset:220}to{stroke-dashoffset:-220}}
+@keyframes bounce{to{transform:translateY(-18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.t{animation:in .8s ease-out both}
+</style>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="url(#bg)"/>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="none" stroke="#22d3ee" stroke-width="2" filter="url(#g)" style="animation:glow 3s ease-in-out infinite"/>
+<g class="t"><text x="24" y="44" font-size="21" font-weight="700" fill="#7dd3fc">Projeto AcessiBus</text>
+<text x="24" y="78" font-size="14" fill="#d1d5db">Mobilidade urbana acessível para</text>
+<text x="24" y="98" font-size="14" fill="#d1d5db">quem mais precisa se deslocar.</text></g>
+<rect x="24" y="132" width="94" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="71" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Mobilidade</text><rect x="126.0" y="132" width="124" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="188" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Acessibilidade</text>
+<circle cx="30" cy="178" r="5" fill="#22d3ee" style="animation:blink 1.2s infinite"/><text x="42" y="182" font-size="13" fill="#22d3ee">Em movimento</text>
+<g transform="translate(455 35)"><path d="M5 60 C 25 10, 55 70, 85 15" fill="none" stroke="#134e4a" stroke-width="4" stroke-linecap="round"/><path d="M5 60 C 25 10, 55 70, 85 15" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 10" style="animation:dash 1.2s linear infinite"/><circle r="6" fill="#22d3ee" filter="url(#g)"><animateMotion dur="3s" repeatCount="indefinite" path="M5 60 C 25 10, 55 70, 85 15"/></circle></g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="200" viewBox="0 0 580 200" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#0c2420"/></linearGradient></defs>
+<style>
+@keyframes glow{50%{stroke-opacity:.35}}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes ecg{from{stroke-dashoffset:220}to{stroke-dashoffset:-220}}
+@keyframes bounce{to{transform:translateY(-18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.t{animation:in .8s ease-out both}
+</style>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="url(#bg)"/>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="none" stroke="#4ade80" stroke-width="2" filter="url(#g)" style="animation:glow 3s ease-in-out infinite"/>
+<g class="t"><text x="24" y="44" font-size="21" font-weight="700" fill="#7dd3fc">Horários Inteligentes p/ Academia</text>
+<text x="24" y="78" font-size="14" fill="#d1d5db">Ajuda alunos a treinar nos horários</text>
+<text x="24" y="98" font-size="14" fill="#d1d5db">mais vazios da academia.</text></g>
+<rect x="24" y="132" width="72" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="60" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Fitness</text><rect x="103.80000000000001" y="132" width="57" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="132" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Dados</text><rect x="168.8" y="132" width="42" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="190" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">App</text>
+<circle cx="30" cy="178" r="5" fill="#4ade80" style="animation:blink 1.2s infinite"/><text x="42" y="182" font-size="13" fill="#4ade80">Lotação ao vivo</text>
+<g transform="translate(470 40)"><rect x="0" y="0" width="10" height="60" rx="3" fill="#134e4a"/><rect x="0" y="0" width="10" height="60" rx="3" fill="#4ade80" style="transform-box:fill-box;transform-origin:bottom;animation:grow 1.2s ease-in-out 0.00s infinite alternate"/><rect x="16" y="0" width="10" height="60" rx="3" fill="#134e4a"/><rect x="16" y="0" width="10" height="60" rx="3" fill="#4ade80" style="transform-box:fill-box;transform-origin:bottom;animation:grow 1.5s ease-in-out 0.15s infinite alternate"/><rect x="32" y="0" width="10" height="60" rx="3" fill="#134e4a"/><rect x="32" y="0" width="10" height="60" rx="3" fill="#4ade80" style="transform-box:fill-box;transform-origin:bottom;animation:grow 1.8s ease-in-out 0.30s infinite alternate"/><rect x="48" y="0" width="10" height="60" rx="3" fill="#134e4a"/><rect x="48" y="0" width="10" height="60" rx="3" fill="#4ade80" style="transform-box:fill-box;transform-origin:bottom;animation:grow 2.1s ease-in-out 0.45s infinite alternate"/><rect x="64" y="0" width="10" height="60" rx="3" fill="#134e4a"/><rect x="64" y="0" width="10" height="60" rx="3" fill="#4ade80" style="transform-box:fill-box;transform-origin:bottom;animation:grow 2.4s ease-in-out 0.60s infinite alternate"/></g>
+</svg>

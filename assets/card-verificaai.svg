@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="200" viewBox="0 0 580 200" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#0c2420"/></linearGradient></defs>
+<style>
+@keyframes glow{50%{stroke-opacity:.35}}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes ecg{from{stroke-dashoffset:220}to{stroke-dashoffset:-220}}
+@keyframes bounce{to{transform:translateY(-18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.t{animation:in .8s ease-out both}
+</style>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="url(#bg)"/>
+<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="none" stroke="#f97316" stroke-width="2" filter="url(#g)" style="animation:glow 3s ease-in-out infinite"/>
+<g class="t"><text x="24" y="44" font-size="21" font-weight="700" fill="#7dd3fc">VerificaAI Pipeline</text>
+<text x="24" y="78" font-size="14" fill="#d1d5db">Pipeline de IA para verificar</text>
+<text x="24" y="98" font-size="14" fill="#d1d5db">informações — Residência em IA.</text></g>
+<rect x="24" y="132" width="64" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="56" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Python</text><rect x="96.4" y="132" width="35" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="114" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">IA</text><rect x="139.2" y="132" width="42" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="160" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">NLP</text>
+<circle cx="30" cy="178" r="5" fill="#f97316" style="animation:blink 1.2s infinite"/><text x="42" y="182" font-size="13" fill="#f97316">Analisando</text>
+<g transform="translate(450 40)"><path d="M0 30 H22 L30 8 L40 54 L48 30 H58 L64 20 L70 30 H100" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round" filter="url(#g)" stroke-dasharray="220" style="animation:ecg 2s linear infinite"/></g>
+</svg>
