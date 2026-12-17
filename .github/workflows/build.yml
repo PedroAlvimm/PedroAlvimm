@@ -1,4 +1,4 @@
-# Regera as peças do README (contribuições reais no KPI e no heatmap) todo dia.
+# Regera os cards do README todo dia: HTML/CSS + three.js fotografados pelo Chrome que já vem no runner.
 name: Build README
 
 on:
@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fontes japonesas para o Chrome
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk >/dev/null
       - run: python3 scripts/build.py "${{ github.repository_owner }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
