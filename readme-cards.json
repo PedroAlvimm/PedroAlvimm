@@ -1,0 +1,47 @@
+{
+  "type": "readme",
+  "template": "classic",
+  "motion": true,
+  "colors": {
+    "dark": { "accent": "#2dd4bf", "metric": "#2dd4bf", "kicker": "#2dd4bf" },
+    "light": { "accent": "#0f766e", "metric": "#0f766e", "kicker": "#0f766e" }
+  },
+  "title": "Pedro Alvim",
+  "desc": "Residente em IA · Python · Machine Learning · Desenvolvimento de Software",
+  "links": [
+    { "label": "Portfólio ↗", "url": "https://pedroalvimm.github.io" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/pedro-augusto-23b335199/" },
+    { "label": "E-mail", "url": "mailto:pedroreis55alvim@gmail.com" }
+  ],
+  "metrics": [
+    { "value": "214 testes", "label": "VerificaAI" },
+    { "value": "2.490 km", "label": "Rota Segura" },
+    { "value": "24h", "label": "Vigia de Passagens" },
+    { "value": "29 testes", "label": "Sorteio FIFA" }
+  ],
+  "about": "Residente em Inteligência Artificial e pós-graduando em Ciência de Dados e IA. Construo software com Python e Machine Learning. Formado em Educação Física, estudante de Análise e Desenvolvimento de Sistemas na UCB, em Brasília.",
+  "projectsTitle": "Projetos",
+  "perRow": "2",
+  "projects": [
+    { "kicker": "Residência em IA", "title": "VerificaAI", "desc": "Checa informações em português com coleta, análise por NLP (BERTimbau) e trilha auditável.", "metric": "214 testes · 28 commits", "stack": "Python · Django · FastAPI · PyTorch", "cta": "Repositório ↗", "url": "https://github.com/PedroAlvimm/Implementar-pipeline-VerificaAI" },
+    { "kicker": "Autoral", "title": "Rota Segura", "desc": "Planeja a viagem Brasília → João Pessoa pela luz do dia: mapa, saídas, almoço, pernoite e alertas.", "metric": "2.490 km · 3 dias · PWA", "stack": "TypeScript · React · Vite · Leaflet", "cta": "Repositório ↗", "url": "https://github.com/PedroAlvimm/rota-segura" },
+    { "kicker": "Autoral", "title": "Vigia de Passagens", "desc": "Vigia o Google Voos 24h e avisa no Telegram quando aparece passagem abaixo da meta.", "metric": "24h · Windows, Mac e Linux", "stack": "Python · Telegram Bot · Shell", "cta": "Repositório ↗", "url": "https://github.com/PedroAlvimm/vigia-passagens" },
+    { "kicker": "Autoral", "title": "Sorteio FIFA Offline", "desc": "Sorteia times de futebol equilibrados sem internet, com validações e dados locais.", "metric": "29 testes · 100% offline", "stack": "JavaScript · HTML · CSS · Node Test", "cta": "Repositório ↗", "url": "https://github.com/PedroAlvimm/sorteio-fifa-offline" }
+  ],
+  "timelineTitle": "Formação",
+  "items": [
+    { "role": "Pós-graduação em Ciência de Dados e IA", "org": "Especialização", "date": "em andamento", "desc": "Machine Learning, estatística e engenharia de dados." },
+    { "role": "Residência em Inteligência Artificial", "org": "Projetos aplicados", "date": "atual", "desc": "VerificaAI e detecção de fake news, com NLP em português." },
+    { "role": "Análise e Desenvolvimento de Sistemas", "org": "Universidade Católica de Brasília", "date": "atual", "desc": "Graduação em andamento." },
+    { "role": "Educação Física", "org": "Formação concluída", "date": "concluído", "desc": "Base em fisiologia, treino e movimento humano." }
+  ],
+  "stackTitle": "Stack",
+  "groups": [
+    { "name": "Backend", "techs": "Python, Django, FastAPI, Django REST, SQLAlchemy, Java" },
+    { "name": "Frontend", "techs": "TypeScript, JavaScript, React, Vite, Tailwind, Leaflet" },
+    { "name": "IA e Dados", "techs": "PyTorch, Transformers, Jupyter, SQL" },
+    { "name": "Ferramentas", "techs": "Git, GitHub Actions, Linux, Shell, Pytest" }
+  ],
+  "markdown": "<p align=\"center\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/activity-light.svg\"><img src=\"assets/activity.svg\" width=\"100%\" alt=\"Contribuições no GitHub nos últimos 12 meses\"></picture></p>",
+  "contact": "Vamos conversar?"
+}

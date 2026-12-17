@@ -213,35 +213,43 @@ def stack(t):
 
 
 def activity(t, total, weeks, starts):
-    w = 1200
-    step = (w - 2) / len(weeks)
-    cell = step - 4
-    y0 = 24
+    # Cartão no mesmo formato dos cards do Readme Card Studio (840 px, cantos 12, mesmas cores).
+    w, pad = 840, 24
+    card = "#161b22" if t is THEMES["dark"] else "#f6f8fa"
+    inner = w - 2 * pad
+    step = inner / max(len(weeks), 1)
+    cell = step - 3
+    y0 = 92
     peak = max([c for wk in weeks for c in wk] or [0]) or 1
-    p = []
+    p = [f'<rect x=".5" y=".5" width="{w - 1}" height="HH" rx="12" fill="{card}" stroke="{t["bd"]}"/>',
+         f'<text x="{pad}" y="46" font-size="22" font-family="{SERIF}" fill="{t["fg"]}">Atividade</text>',
+         f'<rect x="{pad}" y="58" width="28" height="2" rx="1" fill="{t["ac"]}"/>']
     last = None
     for i, d in enumerate(starts):
         m = int(d[5:7])
         if m != last and i < len(starts) - 2:
-            p.append(f'<text x="{1 + i * step:.1f}" y="13" font-size="12" fill="{t["mu"]}">{MESES[m - 1]}</text>')
+            p.append(f'<text x="{pad + i * step:.1f}" y="{y0 - 8}" font-size="10" fill="{t["mu"]}">{MESES[m - 1]}</text>')
         last = m
     for i, wk in enumerate(weeks):
         for j, c in enumerate(wk):
             r = c / peak
             lv = 0 if c == 0 else 1 if r <= .15 else 2 if r <= .35 else 3 if r <= .6 else 4
-            p.append(f'<rect x="{1 + i * step:.1f}" y="{y0 + j * step:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3" '
-                     f'fill="{t["l"][lv]}" class="c" style="animation-delay:{i * .012:.3f}s"/>')
+            fill = t["l"][lv] if lv else t["bd"]
+            p.append(f'<rect x="{pad + i * step:.1f}" y="{y0 + j * step:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2" '
+                     f'fill="{fill}" class="c" style="animation-delay:{i * .008:.3f}s"/>')
     hy = y0 + 7 * step
-    p.append(f'<clipPath id="hm"><rect x="0" y="{y0}" width="{w}" height="{7 * step:.0f}"/></clipPath>'
+    p.append(f'<clipPath id="hm"><rect x="{pad}" y="{y0}" width="{inner}" height="{7 * step:.0f}"/></clipPath>'
              f'<g clip-path="url(#hm)"><rect x="-200" y="{y0}" width="200" height="{7 * step:.0f}" fill="url(#sw)" class="sw"/></g>')
-    p.append(f'<text x="1" y="{hy + 24:.0f}" font-size="14" fill="{t["mu"]}">{total} contribuições nos últimos 365 dias</text>')
-    h = hy + 34
+    p.append(f'<text x="{pad}" y="{hy + 26:.0f}" font-size="13" fill="{t["mu"]}">'
+             f'<tspan fill="{t["ac"]}" font-weight="600">{total}</tspan> contribuições nos últimos 365 dias</text>')
+    h = round(hy + 46)
+    p[0] = p[0].replace("HH", str(h - 1))
     defs = (f'<defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{t["ac"]}" stop-opacity="0"/>'
             f'<stop offset=".5" stop-color="{t["ac"]}" stop-opacity=".25"/><stop offset="1" stop-color="{t["ac"]}" stop-opacity="0"/>'
             f'</linearGradient></defs>')
-    return svg(w, f"{h:.0f}", defs + "".join(p),
+    return svg(w, h, defs + "".join(p),
                ".c{animation:in .4s ease-out backwards}.sw{animation:sw 6s ease-in-out infinite}"
-               "@keyframes sw{0%{transform:translateX(0)}60%,100%{transform:translateX(1400px)}}")
+               "@keyframes sw{0%{transform:translateX(0)}60%,100%{transform:translateX(1000px)}}")
 
 
 def cta(t):
@@ -257,21 +265,9 @@ def cta(t):
 def main():
     os.makedirs(OUT, exist_ok=True)
     total, weeks, starts = fetch_calendar()
+    # O resto do README vem do Readme Card Studio (readme-cards.json); aqui só o mapa de contribuições.
     for name, t in THEMES.items():
-        write("hero", name, hero(t))
-        for slug, label, primary in PILLS:
-            write(f"pill-{slug}", name, pill(t, label, primary))
-        for i, (slug, eb, val, lab, sub) in enumerate(KPIS):
-            write(f"kpi-{slug}", name, kpi(t, eb, val or f"{total}", lab, sub, i))
-        write("about", name, about(t))
-        for slug, title in (("projetos", "Projetos"), ("formacao", "Formação"), ("stack", "Stack")):
-            write(f"heading-{slug}", name, heading(t, title))
-        for slug, eb, title, desc, hl, tech in PROJECTS:
-            write(f"project-{slug}", name, project(t, eb, title, desc, hl, tech))
-        write("education", name, education(t))
-        write("stack", name, stack(t))
         write("activity", name, activity(t, total, weeks, starts))
-        write("cta", name, cta(t))
     print(f"ok: {len(os.listdir(OUT))} arquivos, {total} contribuições")
 
 
