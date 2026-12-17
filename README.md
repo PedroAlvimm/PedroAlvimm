@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Pedro Alvim — 人工知能・開発 — Inteligência Artificial e Desenvolvimento de Software" />
+<p><img src="assets/banner.webp" width="100%" alt="Pedro Alvim — 人工知能・開発 — Inteligência Artificial e Desenvolvimento de Software" /></p>
+
 
 <a href="https://pedroalvimm.github.io"><img src="assets/link-portfolio.png" height="46" alt="Portfólio" /></a> <a href="https://www.linkedin.com/in/pedro-augusto-23b335199/"><img src="assets/link-linkedin.png" height="46" alt="LinkedIn" /></a> <a href="mailto:pedroreis55alvim@gmail.com"><img src="assets/link-email.png" height="46" alt="E-mail" /></a>
 
