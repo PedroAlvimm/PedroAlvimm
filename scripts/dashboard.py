@@ -132,7 +132,7 @@ def build(cal, nrepos, langs):
                  f'<text x="{bx + bw - 20}" y="{y}" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="end">{v}</text>')
     b.append(f'<text x="{bx + 20}" y="{by + 420}" font-size="10.5" fill="#6e7681">Linguagens por bytes nos repositórios, sem notebooks.</text>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="452" viewBox="0 0 1200 452" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="476" viewBox="0 0 1232 476" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#e6edf3" stop-opacity="0"/><stop offset=".5" stop-color="#e6edf3" stop-opacity=".22"/><stop offset="1" stop-color="#e6edf3" stop-opacity="0"/></linearGradient></defs>
 <style>
 .h{{font-size:21px;font-weight:600;fill:#e6edf3}}.g{{font-size:14px;fill:#8b949e}}.m{{font-size:11.5px;fill:#8b949e}}
@@ -141,8 +141,11 @@ def build(cal, nrepos, langs):
 .sweep{{animation:sweep 4.5s ease-in-out infinite}}@keyframes sweep{{0%{{transform:translateX(0)}}70%,100%{{transform:translateX(1000px)}}}}
 .bar{{transform-box:fill-box;transform-origin:left;animation:bar 1.4s ease-out backwards}}@keyframes bar{{from{{transform:scaleX(0)}}}}
 </style>
+<rect x="1" y="1" width="1230" height="474" rx="14" fill="#010409" stroke="#30363d"/>
+<g transform="translate(16 14)">
 {"".join(p)}
 {"".join(b)}
+</g>
 </svg>'''
 
 
