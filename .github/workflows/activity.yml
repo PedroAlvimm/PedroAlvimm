@@ -1,5 +1,5 @@
-# Atualiza o painel (assets/dashboard.svg) com contribuições e linguagens reais, todo dia.
-name: Dashboard
+# Atualiza assets/activity.svg (contribuições e linguagens reais) todo dia.
+name: Activity
 
 on:
   schedule:
@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/dashboard.py "${{ github.repository_owner }}" assets/dashboard.svg
+      - run: python3 scripts/activity.py "${{ github.repository_owner }}" assets/activity.svg
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets/dashboard.svg
-          git diff --cached --quiet || (git commit -m "Atualiza dashboard" && git push)
+          git add assets/activity.svg
+          git diff --cached --quiet || (git commit -m "Atualiza atividade" && git push)

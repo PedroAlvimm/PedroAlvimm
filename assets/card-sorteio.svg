@@ -1,21 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="232" viewBox="0 0 360 232" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity="0"/><stop offset=".5" stop-color="#58a6ff" stop-opacity=".09"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient>
-<clipPath id="cl"><rect x="1" y="1" width="358" height="230" rx="10"/></clipPath></defs>
-<style>
-.sh{animation:sh 5s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-200px)}60%,100%{transform:translateX(420px)}}
-.bd{animation:bd 3s ease-in-out infinite}@keyframes bd{50%{stroke:#58a6ff}}
-.st{animation:st 1.4s ease-in-out infinite}@keyframes st{50%{opacity:.35}}
-.ic{animation:ic 3s ease-in-out infinite}@keyframes ic{50%{stroke:#79c0ff}}
-</style>
-<rect x="1" y="1" width="358" height="230" rx="10" fill="#0d1117"/>
-<g clip-path="url(#cl)"><rect class="sh" x="0" y="0" width="140" height="232" fill="url(#sh)"/></g>
-<rect class="bd" x="1" y="1" width="358" height="230" rx="10" fill="none" stroke="#30363d" stroke-width="1.5"/>
-<g class="ic" transform="translate(18 22)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="1" width="16" height="13" rx="2"/><path d="M3.5 5 L6.5 7.5 L3.5 10 M8 10 H12"/></g>
-<text x="44" y="35" font-size="16.5" font-weight="600" fill="#58a6ff">sorteio-fifa-offline</text>
-<g fill="#6e7681"><circle cx="338" cy="24" r="1.4"/><circle cx="343" cy="24" r="1.4"/><circle cx="338" cy="29" r="1.4"/><circle cx="343" cy="29" r="1.4"/><circle cx="338" cy="34" r="1.4"/><circle cx="343" cy="34" r="1.4"/></g>
-<text x="18" y="64" font-size="13" fill="#c9d1d9">Sorteio de times de futebol 100%</text><text x="18" y="83" font-size="13" fill="#c9d1d9">offline, com validações de equilíbrio</text><text x="18" y="102" font-size="13" fill="#c9d1d9">e persistência local dos jogadores.</text>
-<rect x="18" y="124" width="88" height="24" rx="12" fill="none" stroke="#30363d"/><text x="62" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">JavaScript</text><rect x="112" y="124" width="53" height="24" rx="12" fill="none" stroke="#30363d"/><text x="138" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">HTML5</text><rect x="171" y="124" width="46" height="24" rx="12" fill="none" stroke="#30363d"/><text x="194" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">CSS3</text><rect x="223" y="124" width="81" height="24" rx="12" fill="none" stroke="#30363d"/><text x="264" y="140.5" font-size="12" fill="#c9d1d9" text-anchor="middle">Node Test</text>
-<circle cx="24" cy="208" r="6" fill="#f1e05a"/><text x="36" y="212.5" font-size="12.5" fill="#8b949e">JavaScript</text>
-<g class="st"><text x="256" y="212.5" font-size="12.5" fill="#fbbf24" text-anchor="end">📦</text></g>
-<text x="342" y="212.5" font-size="12.5" fill="#fbbf24" text-anchor="end">Offline-first</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="150" viewBox="0 0 580 150" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<style>svg{--fg:#1f2328;--mu:#59636e;--bd:#d1d9e0;--ac:#0969da}
+@media (prefers-color-scheme:dark){svg{--fg:#e6edf3;--mu:#8b949e;--bd:#30363d;--ac:#58a6ff}}
+.fg{fill:var(--fg)}.mu{fill:var(--mu)}.ac{fill:var(--ac)}.bd{fill:none;stroke:var(--bd)}
+.in{animation:in .7s ease-out backwards}@keyframes in{from{opacity:0}}</style>
+<g class="in">
+<rect class="bd" x="1" y="1" width="578" height="148" rx="10"/>
+<text class="ac" x="24" y="42" font-size="18" font-weight="600">sorteio-fifa-offline</text>
+<text class="mu" x="24" y="74" font-size="14.5">Sorteio de times de futebol 100% offline,</text>
+<text class="mu" x="24" y="96" font-size="14.5">com equilíbrio de níveis e dados locais.</text>
+<circle cx="30" cy="124" r="6" fill="#f1e05a"/>
+<text class="fg" x="44" y="129" font-size="13.5">JavaScript</text>
+<text class="mu" x="134" y="129" font-size="13.5">·  HTML · CSS · Node Test</text>
+</g>
 </svg>
