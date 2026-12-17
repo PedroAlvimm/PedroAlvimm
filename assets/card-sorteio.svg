@@ -1,23 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="580" height="200" viewBox="0 0 580 200" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
-<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#0c2420"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="240" viewBox="0 0 340 240" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2226"/><stop offset="1" stop-color="#0a191c"/></linearGradient></defs>
 <style>
-@keyframes glow{50%{stroke-opacity:.35}}
-@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-@keyframes dash{to{stroke-dashoffset:-22}}
-@keyframes ecg{from{stroke-dashoffset:220}to{stroke-dashoffset:-220}}
-@keyframes bounce{to{transform:translateY(-18px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blink{50%{opacity:.3}}
-@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.t{animation:in .8s ease-out both}
+@keyframes border{0%,100%{stroke-opacity:1}50%{stroke-opacity:.45}}
+@keyframes draw{0%{stroke-dashoffset:160}60%,100%{stroke-dashoffset:0}}
+@keyframes ecg{from{stroke-dashoffset:200}to{stroke-dashoffset:-200}}
+@keyframes squat{to{transform:translateY(5px)}}
+@keyframes beat{15%{transform:scale(1.3)}30%{transform:scale(1)}}
+@keyframes bar{from{transform:scaleX(.3)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:.35}}
 </style>
-<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="url(#bg)"/>
-<rect x="1.5" y="1.5" width="577" height="197" rx="16" fill="none" stroke="#facc15" stroke-width="2" filter="url(#g)" style="animation:glow 3s ease-in-out infinite"/>
-<g class="t"><text x="24" y="44" font-size="21" font-weight="700" fill="#7dd3fc">Sorteio FIFA Offline</text>
-<text x="24" y="78" font-size="14" fill="#d1d5db">Sorteio de times de futebol com</text>
-<text x="24" y="98" font-size="14" fill="#d1d5db">validações e persistência local.</text></g>
-<rect x="24" y="132" width="94" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="71" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">JavaScript</text><rect x="126.0" y="132" width="72" height="24" rx="12" fill="none" stroke="#2f5f5c"/><text x="162" y="148" font-size="12" fill="#cbd5e1" text-anchor="middle">Esporte</text>
-<circle cx="30" cy="178" r="5" fill="#facc15" style="animation:blink 1.2s infinite"/><text x="42" y="182" font-size="13" fill="#facc15">Times prontos</text>
-<g transform="translate(495 70)"><g style="animation:bounce .9s cubic-bezier(.5,0,.5,1) infinite alternate"><circle r="22" fill="none" stroke="#facc15" stroke-width="3" filter="url(#g)"/><path d="M0 -9 L9 -3 L6 8 L-6 8 L-9 -3Z" fill="#facc15"/><g style="animation:spin 3s linear infinite"><path d="M0 -22 V-9 M21 -7 L9 -3 M13 18 L6 8 M-13 18 L-6 8 M-21 -7 L-9 -3" stroke="#facc15" stroke-width="2"/></g></g><ellipse cy="36" rx="18" ry="4" fill="#facc15" opacity=".25"/></g>
+<rect x="3" y="3" width="334" height="234" rx="12" fill="url(#bg)"/>
+<rect x="3" y="3" width="334" height="234" rx="12" fill="none" stroke="#4ade80" stroke-width="2.2" filter="url(#g)" style="animation:border 3s ease-in-out infinite"/>
+<text x="18" y="38" font-size="18" font-weight="600" fill="#60a5fa">sorteio-fifa-offline</text>
+<text x="18" y="70" font-size="13.5" fill="#d1d5db">Sorteio de times de futebol</text><text x="18" y="90" font-size="13.5" fill="#d1d5db">offline, com validações</text><text x="18" y="110" font-size="13.5" fill="#d1d5db">de equilíbrio e persistência</text><text x="18" y="130" font-size="13.5" fill="#d1d5db">local dos jogadores.</text>
+<g transform="translate(228 30)"><path d="M0 30 H16 L22 18 L28 42 L34 10 L40 50 L46 30 H58 L62 22 L66 30 H86" fill="none" stroke="#f97316" stroke-width="2.2" filter="url(#g)" stroke-dasharray="200" style="animation:ecg 2s linear infinite"/><path d="M78 6 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4z" fill="#ef4444" style="animation:beat 1s infinite;transform-origin:78px 10px"/><g transform="translate(6 62)"><rect width="76" height="3" rx="1.5" fill="#1f3b3a"/><rect width="76" height="3" rx="1.5" fill="url(#hr)" style="transform-box:fill-box;transform-origin:left;animation:bar 2.4s ease-in-out infinite alternate"/><text x="38" y="16" font-size="9" fill="#94a3b8" text-anchor="middle">Cadência</text></g></g>
+<rect x="18" y="168" width="89" height="24" rx="12" fill="#0b1f24" stroke="#33585a"/><text x="62" y="184.5" font-size="12" fill="#e2e8f0" text-anchor="middle">JavaScript</text><rect x="113" y="168" width="46" height="24" rx="12" fill="#0b1f24" stroke="#33585a"/><text x="136" y="184.5" font-size="12" fill="#e2e8f0" text-anchor="middle">HTML</text><rect x="165" y="168" width="68" height="24" rx="12" fill="#0b1f24" stroke="#33585a"/><text x="199" y="184.5" font-size="12" fill="#e2e8f0" text-anchor="middle">Esporte</text>
+<g style="animation:blink 1.4s infinite"><text x="18" y="218" font-size="13" fill="#38bdf8">((·))</text></g><text x="64" y="218" font-size="13" fill="#38bdf8">Times prontos</text>
 </svg>

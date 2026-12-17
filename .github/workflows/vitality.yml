@@ -1,0 +1,25 @@
+# Atualiza o heatmap com ECG e o painel de performance (assets/vitality.svg) todo dia.
+name: Performance Pulse
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/vitality.py "${{ github.repository_owner }}" assets/vitality.svg
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/vitality.svg
+          git diff --cached --quiet || (git commit -m "Atualiza Performance Pulse" && git push)

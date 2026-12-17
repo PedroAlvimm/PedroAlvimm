@@ -1,142 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07131a"/>
-      <stop offset="0.6" stop-color="#0b2027"/>
-      <stop offset="1" stop-color="#0d2a26"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a1a1f"/>
+      <stop offset="0.55" stop-color="#0c2328"/>
+      <stop offset="1" stop-color="#0f2e2b"/>
     </linearGradient>
-    <linearGradient id="wave" x1="0" x2="1">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="0.4" stop-color="#22d3ee"/>
-      <stop offset="0.75" stop-color="#4ade80"/>
-      <stop offset="1" stop-color="#facc15"/>
-    </linearGradient>
-    <linearGradient id="ecg" x1="0" x2="1">
-      <stop offset="0" stop-color="#4ade80"/>
-      <stop offset="1" stop-color="#f97316"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3.5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#1f4b4a" stroke-width="0.6" opacity="0.45"/>
-    </pattern>
-    <clipPath id="card"><rect x="1" y="1" width="1198" height="358" rx="18"/></clipPath>
+    <radialGradient id="halo" cx="0.68" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".45" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#facc15" stop-opacity="0"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#facc15" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#4ade80"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2dd4bf" opacity=".12"/></pattern>
+    <clipPath id="c"><rect x="2" y="2" width="1196" height="296" rx="14"/></clipPath>
+    <!-- membro do corredor: casca translúcida + "osso" -->
+    <g id="limb"><line x1="0" y1="0" x2="0" y2="46" stroke="#5eead4" stroke-opacity=".28" stroke-width="15" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="46" stroke="#99f6e4" stroke-width="2.2" stroke-linecap="round"/></g>
   </defs>
 
   <style>
-    .title{font-weight:800;fill:#ecfeff;letter-spacing:.5px}
-    .sub{fill:#d1fae5;font-weight:600}
-    .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;fill:#67e8f9}
-    .fade{opacity:0;animation:in .9s ease-out forwards}
-    .d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.4s}
-    @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-    .ecgline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s linear infinite}
-    @keyframes draw{to{stroke-dashoffset:-900}}
-    .w1{animation:sway 6s ease-in-out infinite}
-    .w2{animation:sway 8s ease-in-out infinite reverse}
-    @keyframes sway{50%{transform:translateY(10px)}}
-    .joint{fill:#facc15;filter:url(#glow)}
-    .blink{animation:blink 1.2s ease-in-out infinite}
-    @keyframes blink{50%{opacity:.25}}
-    .bar{animation:fill 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left}
-    @keyframes fill{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
-    .needle{animation:needle 2.4s ease-in-out infinite alternate;transform-origin:1090px 238px}
-    @keyframes needle{from{transform:rotate(-70deg)}to{transform:rotate(60deg)}}
-    .cursor{animation:blink 1s steps(1) infinite}
+    .t1{font-weight:800;fill:#f0fdfa;font-size:35px;letter-spacing:.3px}
+    .t2{fill:#e2e8f0;font-size:24px;font-weight:500}
+    .t3{fill:#cbd5e1;font-size:23px;font-family:'Segoe UI',Roboto,sans-serif}
+    .in{animation:in .8s ease-out backwards}
+    .a1{animation-delay:.1s}.a2{animation-delay:.4s}.a3{animation-delay:.8s}.a4{animation-delay:1.2s}
+    @keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+    .wv{animation:wv 7s ease-in-out infinite}.wv2{animation:wv 9s ease-in-out infinite reverse}
+    @keyframes wv{50%{transform:translateY(9px)}}
+    .flow{stroke-dasharray:14 10;animation:flow 1.6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-48}}
+    .ecg{stroke-dasharray:420;stroke-dashoffset:420;animation:ecg 2.4s linear infinite}
+    @keyframes ecg{70%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+    .bar{transform-box:fill-box;transform-origin:left;animation:bar 3.2s ease-in-out infinite alternate}
+    @keyframes bar{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+    .ndl{transform-origin:1222px 202px;animation:ndl 2.2s ease-in-out infinite alternate}
+    .sw{transform-origin:1108px 245px;animation:sw 4s steps(60) infinite}
+    @keyframes sw{to{transform:rotate(360deg)}}
+    @keyframes ndl{from{transform:rotate(-60deg)}to{transform:rotate(55deg)}}
+    .lift{animation:lift 1.6s ease-in-out infinite alternate}
+    @keyframes lift{to{transform:translateY(-8px)}}
+    .jt{fill:#fb923c;filter:url(#glow)}
+    .pls{animation:pls 1s ease-in-out infinite}
+    @keyframes pls{0%,100%{opacity:1}50%{opacity:.35}}
   </style>
 
-  <g clip-path="url(#card)">
-    <rect width="1200" height="360" fill="url(#bg)"/>
-    <rect width="1200" height="360" fill="url(#grid)"/>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#dots)"/>
+    <rect width="1200" height="300" fill="url(#halo)"/>
 
-    <!-- ondas de energia -->
-    <g class="w1" opacity="0.55">
-      <path d="M520 250 C 620 170, 700 330, 800 240 S 980 180, 1200 250" fill="none" stroke="url(#wave)" stroke-width="2"/>
-      <path d="M500 265 C 610 200, 720 320, 820 255 S 990 210, 1200 270" fill="none" stroke="url(#wave)" stroke-width="1.2"/>
+    <!-- ondas de energia atrás do corredor -->
+    <g class="wv" fill="none">
+      <path d="M520 190 C 600 120, 650 250, 730 180 S 860 120, 960 175" stroke="url(#w1)" stroke-width="2.2"/>
+      <path d="M520 205 C 610 150, 660 240, 745 195 S 870 150, 960 190" stroke="url(#w1)" stroke-width="1.2" class="flow"/>
     </g>
-    <g class="w2" opacity="0.4">
-      <path d="M540 230 C 640 300, 730 180, 830 230 S 1000 300, 1200 220" fill="none" stroke="url(#wave)" stroke-width="1.5"/>
+    <g class="wv2" fill="none">
+      <path d="M520 175 C 600 230, 660 130, 740 170 S 870 230, 960 160" stroke="url(#w2)" stroke-width="2"/>
+      <path d="M540 220 C 620 180, 690 250, 760 215 S 880 180, 960 210" stroke="url(#w2)" stroke-width="1" class="flow"/>
     </g>
 
-    <!-- corredor (motion capture) -->
-    <g transform="translate(820 190)" stroke="#5eead4" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#glow)">
-      <animateTransform attributeName="transform" type="translate" values="820 190; 820 182; 820 190" dur="0.7s" repeatCount="indefinite"/>
+    <!-- corredor holográfico -->
+    <g transform="translate(842 142)">
+      <animateTransform attributeName="transform" type="translate" values="842 142;842 134;842 142" dur=".7s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="20" rx="60" ry="90" fill="#2dd4bf" opacity=".12" filter="url(#soft)"/>
       <!-- perna de trás -->
-      <g opacity="0.65">
-        <animateTransform attributeName="transform" type="rotate" values="35;-35;35" dur="0.7s" repeatCount="indefinite"/>
-        <line x1="0" y1="0" x2="0" y2="45"/>
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="70 0 45;10 0 45;70 0 45" dur="0.7s" repeatCount="indefinite"/>
-          <line x1="0" y1="45" x2="0" y2="88"/>
-        </g>
+      <g opacity=".7"><animateTransform attributeName="transform" type="rotate" values="38;-30;38" dur=".7s" repeatCount="indefinite"/>
+        <use href="#limb"/>
+        <g><animateTransform attributeName="transform" type="rotate" values="80 0 46;15 0 46;80 0 46" dur=".7s" repeatCount="indefinite"/>
+          <use href="#limb" y="46"/><circle class="jt" cx="0" cy="92" r="3.5"/></g>
+        <circle class="jt" cx="0" cy="46" r="4"/>
       </g>
-      <!-- tronco e cabeça -->
-      <line x1="0" y1="0" x2="12" y2="-55"/>
-      <circle cx="18" cy="-75" r="13" stroke-width="5"/>
       <!-- braço de trás -->
-      <g opacity="0.65">
-        <animateTransform attributeName="transform" type="rotate" values="-40 12 -50;40 12 -50;-40 12 -50" dur="0.7s" repeatCount="indefinite"/>
-        <polyline points="12,-50 12,-12 32,-2"/>
+      <g opacity=".7"><animateTransform attributeName="transform" type="rotate" values="-45 14 -52;40 14 -52;-45 14 -52" dur=".7s" repeatCount="indefinite"/>
+        <g transform="translate(14 -52)"><use href="#limb" transform="scale(.8)"/><g transform="translate(0 37) rotate(-70)"><use href="#limb" transform="scale(.7)"/></g><circle class="jt" cx="0" cy="37" r="3.5"/></g>
       </g>
+      <!-- tronco -->
+      <line x1="0" y1="0" x2="14" y2="-54" stroke="#5eead4" stroke-opacity=".3" stroke-width="22" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="14" y2="-54" stroke="#99f6e4" stroke-width="2.4"/>
+      <circle cx="21" cy="-78" r="13" fill="#5eead4" fill-opacity=".22" stroke="#99f6e4" stroke-width="2"/>
       <!-- perna da frente -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-35;35;-35" dur="0.7s" repeatCount="indefinite"/>
-        <line x1="0" y1="0" x2="0" y2="45"/>
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="10 0 45;70 0 45;10 0 45" dur="0.7s" repeatCount="indefinite"/>
-          <line x1="0" y1="45" x2="0" y2="88"/>
-          <circle class="joint" cx="0" cy="88" r="4" stroke="none"/>
-        </g>
-        <circle class="joint" cx="0" cy="45" r="5" stroke="none"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-30;38;-30" dur=".7s" repeatCount="indefinite"/>
+        <use href="#limb"/>
+        <g><animateTransform attributeName="transform" type="rotate" values="15 0 46;80 0 46;15 0 46" dur=".7s" repeatCount="indefinite"/>
+          <use href="#limb" y="46"/><circle class="jt" cx="0" cy="92" r="3.5"/></g>
+        <circle class="jt" cx="0" cy="46" r="4.5"/>
       </g>
       <!-- braço da frente -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="40 12 -50;-40 12 -50;40 12 -50" dur="0.7s" repeatCount="indefinite"/>
-        <polyline points="12,-50 12,-12 32,-2"/>
-        <circle class="joint" cx="12" cy="-12" r="4" stroke="none"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="40 14 -52;-45 14 -52;40 14 -52" dur=".7s" repeatCount="indefinite"/>
+        <g transform="translate(14 -52)"><use href="#limb" transform="scale(.8)"/><g transform="translate(0 37) rotate(-70)"><use href="#limb" transform="scale(.7)"/></g><circle class="jt" cx="0" cy="37" r="4"/></g>
       </g>
-      <circle class="joint" cx="0" cy="0" r="5" stroke="none"/>
-      <circle class="joint" cx="12" cy="-50" r="5" stroke="none"/>
+      <circle class="jt" cx="0" cy="0" r="5"/>
+      <circle class="jt" cx="14" cy="-52" r="5"/>
     </g>
-    <text x="700" y="70" font-size="13" fill="#99f6e4" opacity="0.85">Motion-Capture ─────</text>
+    <g font-size="13" fill="#cbd5e1"><text x="742" y="34">Motion-Capture</text></g>
+    <path d="M840 30 H854 L866 56" fill="none" stroke="#94a3b8" stroke-width="1"/>
 
-    <!-- monitor ECG -->
-    <g transform="translate(960 40)">
-      <rect width="200" height="90" rx="10" fill="#04110f" stroke="#134e4a"/>
-      <path class="ecgline" d="M8 50 H50 L58 40 L64 50 H74 L82 12 L92 78 L100 50 H122 L130 38 L138 50 H192" fill="none" stroke="url(#ecg)" stroke-width="2.5" filter="url(#glow)"/>
-      <text x="12" y="22" font-size="11" fill="#86efac">BPM</text>
-      <text x="150" y="22" font-size="13" font-weight="700" fill="#f97316" class="blink">♥</text>
+    <!-- monitor cardíaco -->
+    <g transform="translate(985 30)">
+      <path d="M0 10 V0 H10 M180 0 H190 V10 M0 60 V70 H10 M180 70 H190 V60" fill="none" stroke="#5eead4" stroke-width="1.5"/>
+      <path d="M2 40 H48 L56 30 L62 40 H72 L80 6 L90 66 L98 40 H112 L118 20 L124 58 L130 40 H150 L156 14 L164 60 L170 40 H188" fill="none" stroke="#134e4a" stroke-width="2"/>
+      <path class="ecg" d="M2 40 H48 L56 30 L62 40 H72 L80 6 L90 66 L98 40 H112 L118 20 L124 58 L130 40 H150 L156 14 L164 60 L170 40 H188" fill="none" stroke="url(#hr)" stroke-width="2.6" filter="url(#glow)"/>
     </g>
 
-    <!-- gauge cadência -->
-    <g>
-      <path d="M1050 238 A40 40 0 0 1 1130 238" fill="none" stroke="#134e4a" stroke-width="8" stroke-linecap="round"/>
-      <path d="M1050 238 A40 40 0 0 1 1130 238" fill="none" stroke="url(#ecg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="30"/>
-      <line class="needle" x1="1090" y1="238" x2="1090" y2="206" stroke="#ecfeff" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="1090" cy="238" r="5" fill="#ecfeff"/>
-      <text x="1090" y="262" font-size="12" fill="#99f6e4" text-anchor="middle">Cadência</text>
+    <!-- gauge de cadência -->
+    <g transform="translate(-210 -42)">
+      <path d="M1194 202 A28 28 0 0 1 1250 202" fill="none" stroke="#1f3b3a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1194 202 A28 28 0 0 1 1250 202" fill="none" stroke="url(#hr)" stroke-width="7" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="18"/>
+      <line class="ndl" x1="1222" y1="202" x2="1222" y2="180" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="1222" cy="202" r="4" fill="#f8fafc"/>
+      <text x="1222" y="222" font-size="12" fill="#cbd5e1" text-anchor="middle">Cadência</text>
+      <text x="1222" y="236" font-size="12" fill="#cbd5e1" text-anchor="middle">de corrida</text>
     </g>
-    <!-- barra de carga -->
-    <g transform="translate(960 160)">
-      <text x="0" y="0" font-size="12" fill="#99f6e4">Carga de treino</text>
-      <rect y="8" width="200" height="8" rx="4" fill="#134e4a"/>
-      <rect class="bar" y="8" width="200" height="8" rx="4" fill="url(#ecg)"/>
+    <!-- carga de treino -->
+    <g transform="translate(1068 132)">
+      <rect width="105" height="6" rx="3" fill="#1f3b3a"/>
+      <rect class="bar" width="105" height="6" rx="3" fill="url(#hr)"/>
+      <text x="0" y="24" font-size="12" fill="#cbd5e1">Carga de treino</text>
+    </g>
+    <!-- halter -->
+    <g transform="translate(990 245)"><g class="lift" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)">
+      <rect x="0" y="-16" width="9" height="32" rx="3"/><rect x="11" y="-22" width="9" height="44" rx="3"/>
+      <line x1="20" y1="0" x2="62" y2="0"/>
+      <rect x="62" y="-22" width="9" height="44" rx="3"/><rect x="73" y="-16" width="9" height="32" rx="3"/>
+    </g></g>
+    <!-- cronômetro -->
+    <g transform="translate(36 0)" fill="none" stroke="#5eead4" stroke-width="2.6" filter="url(#glow)">
+      <circle cx="1108" cy="245" r="30"/>
+      <line x1="1108" y1="206" x2="1108" y2="214"/><line x1="1100" y1="204" x2="1116" y2="204"/>
+      <line x1="1131" y1="219" x2="1136" y2="214"/>
+      <line class="sw" x1="1108" y1="245" x2="1108" y2="224" stroke="#facc15"/>
+      <circle cx="1108" cy="245" r="2.5" fill="#5eead4"/>
     </g>
 
     <!-- textos -->
-    <g class="fade d1"><text class="title" x="48" y="92" font-size="40">PEDRO ALVIM</text></g>
-    <g class="fade d2"><text class="sub" x="48" y="132" font-size="21">Educação Física  +  Desenvolvimento de Software</text></g>
-    <g class="fade d3">
-      <text x="48" y="182" font-size="17" fill="#a7f3d0">🏋️ Código para saúde, movimento e performance humana</text>
-      <text x="48" y="212" font-size="15" fill="#5eead4">ADS · Universidade Católica de Brasília · IA aplicada</text>
-    </g>
-    <g class="fade d4">
-      <text class="mono" x="48" y="270" font-size="18">// science-driven fitness software<tspan class="cursor">_</tspan></text>
-      <rect x="48" y="292" width="10" height="10" rx="5" fill="#4ade80" class="blink"/>
-      <text x="66" y="302" font-size="13" fill="#86efac">Em treino ativo · Brasília, BR</text>
-    </g>
+    <g class="in a1"><text class="t1" x="40" y="70">PEDRO ALVIM — EDUCAÇÃO FÍSICA</text><text class="t1" x="40" y="114">&amp; SPORTS TECH DEVELOPER</text></g>
+    <g class="in a2"><text class="t2" x="40" y="168">🏋️ CÓDIGO PARA PERFORMANCE, MOVIMENTO</text><text class="t2" x="40" y="200">&amp; POTENCIAL HUMANO</text></g>
+    <g class="in a3"><text class="t3" x="40" y="252">// Science-Driven Fitness Software</text></g>
   </g>
-  <rect x="1" y="1" width="1198" height="358" rx="18" fill="none" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="296" rx="14" fill="none" stroke="#2dd4bf" stroke-opacity=".55" stroke-width="2"/>
 </svg>
