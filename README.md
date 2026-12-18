@@ -7,8 +7,7 @@
 
 <br />
 
-Residente em Inteligência Artificial · Pós-graduando em Ciência de Dados e IA · Estudante de ADS<br />
-<sub>Python • Machine Learning • Desenvolvimento de Software</sub>
+<img src="assets/apresentacao.png" width="100%" alt="Residente em Inteligência Artificial · Pós-graduando em Ciência de Dados e IA · Estudante de ADS. Python, Machine Learning e Desenvolvimento de Software." />
 
 <br /><br />
 

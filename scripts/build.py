@@ -243,6 +243,27 @@ const rnd=rand({w + h}),LC=[0xb91c1c,0x9a3412,0xc2410c];
 r.render(sc,cam);</script>""")
 
 
+def intro():
+    """Apresentação logo abaixo dos botões: vidro fosco claro sobre a arte do banner, para não ficar tudo escuro."""
+    w, h = 1400, 132
+    body = ('<div class="art"></div><div class="glass"><p class="role">Residente em Inteligência Artificial'
+            '<i>·</i>Pós-graduando em Ciência de Dados e IA<i>·</i>Estudante de ADS</p>'
+            '<p class="stack">Python <b>•</b> Machine Learning <b>•</b> Desenvolvimento de Software</p></div>')
+    css = """
+.art{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#1a2230}
+.art::before{content:"";position:absolute;inset:-40px;background:url('%(art)s') center 38%%/cover;
+filter:blur(18px) saturate(.9) brightness(.7)}
+.glass{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+background:radial-gradient(ellipse 60%% 90%% at 50%% 50%%,rgba(15,20,28,.28),rgba(15,20,28,0)),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.role{font-size:21px;font-weight:600;color:#f8fafc;letter-spacing:.005em;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.role i{font-style:normal;color:#fcd9a0;margin:0 14px}
+.stack{font-size:15.5px;font-weight:500;color:#e5e9ef;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.stack b{color:#d4a24c;font-weight:700;margin:0 8px}
+""" % {"art": (OUT / "banner.jpg").as_uri()}
+    return page(w, h, body, css)
+
+
 def projects_header():
     """Abertura da seção: título sóbrio sobre a arte desfocada."""
     w, h = 1400, 150
@@ -410,6 +431,7 @@ def main():
         langs = recent = None
         repos = []
     pieces = {f"link-{slug}": link_pill(slug, label) for slug, label in LINKS}
+    pieces["apresentacao"] = intro()
     pieces["projetos-abertura"] = projects_header()
     info = {r["name"]: r for r in repos} if langs else {}
     for i, (slug, ic, title, desc, tags, badge) in enumerate(PROJECTS, 1):
