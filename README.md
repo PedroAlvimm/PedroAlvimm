@@ -20,15 +20,10 @@
 <summary><b>Mais projetos</b></summary>
 <br />
 
-| Projeto | O que faz |
-| :-- | :-- |
-| [Fake News Pipeline](https://github.com/PedroAlvimm/Fake-news) | Treina, avalia e usa modelos que classificam notícias como falsas ou verdadeiras, com CLI e app em Streamlit. |
-| [Notas de Estudo](https://pedroalvimm.github.io/notas-de-estudo/) | Cadernos em HTML com cara de anotação à mão: Git e GitHub, SQL, Transformers e um roteiro de IA. |
-| [EcoMarket](https://github.com/PedroAlvimm/Trabalho-POO_FINAL) | Cadastro de usuários e CRUD de produtos sustentáveis, feito como trabalho final de POO. |
-| [Batalha Naval](https://github.com/PedroAlvimm/batalha-naval-estudo) | Jogo de terminal para praticar orientação a objetos, com guia de estudo do código. |
-| [AcessiBus](https://github.com/PedroAlvimm/Projeto-AcessiBus) | App de mobilidade urbana com informações de acessibilidade no transporte público. |
-| [Smart Campus](https://github.com/PedroAlvimm/Projeto-Smart-Campus-Universidade-Cat-lica) | Proposta de catracas inteligentes com IA para a Universidade Católica. |
-| [Horários de Academia](https://github.com/PedroAlvimm/Aplicativo-de-Hor-rios-Inteligentes-para-Academia) | Ideia de app que ajuda alunos a treinar nos horários mais vazios da academia. |
+<a href="https://github.com/PedroAlvimm/Fake-news"><img src="assets/card-fakenews.png" width="49%" alt="Fake News Pipeline — classifica notícias como falsas ou verdadeiras. Python, Machine Learning, CLI + Streamlit." /></a> <a href="https://pedroalvimm.github.io/notas-de-estudo/"><img src="assets/card-notas.png" width="49%" alt="Notas de Estudo — cadernos em HTML sobre Git e GitHub, SQL, Transformers e IA. Site no ar." /></a>
+<a href="https://github.com/PedroAlvimm/Trabalho-POO_FINAL"><img src="assets/card-ecomarket.png" width="49%" alt="EcoMarket — cadastro de usuários e CRUD de produtos sustentáveis. Java, POO." /></a> <a href="https://github.com/PedroAlvimm/batalha-naval-estudo"><img src="assets/card-batalha.png" width="49%" alt="Batalha Naval — jogo de terminal para praticar orientação a objetos. Python, POO." /></a>
+<a href="https://github.com/PedroAlvimm/Projeto-AcessiBus"><img src="assets/card-acessibus.png" width="49%" alt="AcessiBus — mobilidade urbana com informações de acessibilidade no transporte público. Proposta." /></a> <a href="https://github.com/PedroAlvimm/Projeto-Smart-Campus-Universidade-Cat-lica"><img src="assets/card-campus.png" width="49%" alt="Smart Campus — catracas inteligentes com IA para a Universidade Católica. Proposta." /></a>
+<a href="https://github.com/PedroAlvimm/Aplicativo-de-Hor-rios-Inteligentes-para-Academia"><img src="assets/card-academia.png" width="49%" alt="Horários de Academia — ajuda alunos a treinar nos horários mais vazios. Proposta." /></a>
 
 </details>
 

@@ -41,6 +41,30 @@ PROJECTS = [
      "Sorteia times de futebol equilibrados sem internet, com validações e dados locais.",
      [("JavaScript", "gold"), ("Offline", None)], ("check", "29 testes")),
 ]
+# "Mais projetos": os mesmos cards, dentro do bloco recolhível do README.
+MORE_PROJECTS = [
+    ("fakenews", "code", "Fake News Pipeline",
+     "Treina, avalia e usa modelos que classificam notícias como falsas ou verdadeiras.",
+     [("Python", None), ("Machine Learning", None)], ("code", "CLI + Streamlit")),
+    ("notas", "map", "Notas de Estudo",
+     "Cadernos em HTML com cara de anotação à mão: Git e GitHub, SQL, Transformers e IA.",
+     [("HTML", None), ("Estudos", None)], ("pin", "Site no ar")),
+    ("ecomarket", "code", "EcoMarket",
+     "Cadastro de usuários e CRUD de produtos sustentáveis, trabalho final de POO.",
+     [("Java", None), ("POO", None)], ("check", "CRUD")),
+    ("batalha", "code", "Batalha Naval",
+     "Jogo de terminal para praticar orientação a objetos, com guia de estudo do código.",
+     [("Python", None), ("POO", None)], ("code", "Terminal")),
+    ("acessibus", "map", "AcessiBus",
+     "App de mobilidade urbana com informações de acessibilidade no transporte público.",
+     [("Acessibilidade", None), ("Mobilidade", None)], ("pin", "Proposta")),
+    ("campus", "radar", "Smart Campus",
+     "Proposta de catracas inteligentes com IA para a Universidade Católica.",
+     [("IA", None), ("Visão computacional", None)], ("pin", "Proposta")),
+    ("academia", "clock", "Horários de Academia",
+     "App que ajuda alunos a treinar nos horários mais vazios da academia.",
+     [("Saúde", None), ("Dados", None)], ("clock", "Proposta")),
+]
 SKIP_LANGS = {"Jupyter Notebook"}  # notebooks inflam os bytes e não dizem a linguagem usada
 
 
@@ -207,10 +231,19 @@ def ago(iso):
 
 
 REPOS = {"verificaai": "Implementar-pipeline-VerificaAI", "rota": "rota-segura",
-         "vigia": "vigia-passagens", "sorteio": "sorteio-fifa-offline"}
+         "vigia": "vigia-passagens", "sorteio": "sorteio-fifa-offline",
+         "fakenews": "Fake-news", "notas": "notas-de-estudo", "ecomarket": "Trabalho-POO_FINAL",
+         "batalha": "batalha-naval-estudo", "acessibus": "Projeto-AcessiBus",
+         "campus": "Projeto-Smart-Campus-Universidade-Cat-lica",
+         "academia": "Aplicativo-de-Hor-rios-Inteligentes-para-Academia"}
 # categoria (linha de cima do card) e um ideograma discreto de fundo
 EXTRA = {"verificaai": ("IA · NLP", "検"), "rota": ("Web · Mapas", "道"),
-         "vigia": ("Automação", "見"), "sorteio": ("Web · Offline", "球")}
+         "vigia": ("Automação", "見"), "sorteio": ("Web · Offline", "球"),
+         "fakenews": ("IA · Dados", "偽"), "notas": ("Estudos", "記"), "ecomarket": ("Software · POO", "環"),
+         "batalha": ("Jogo · POO", "海"), "acessibus": ("Mobilidade", "乗"), "campus": ("IA · Campus", "門"),
+         "academia": ("Saúde · Dados", "時")}
+# o card aponta para o site em vez do repositório
+CTA = {"notas": "Ver site"}
 
 # fundo das peças: a própria arte do banner, desfocada e escurecida, com vinheta
 BACKDROP_CSS = """
@@ -219,7 +252,7 @@ BACKDROP_CSS = """
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50%% 0%%,rgba(11,15,22,.35),rgba(11,15,22,.92) 75%%),
 linear-gradient(180deg,rgba(11,15,22,.2),rgba(11,15,22,.75))}
 #gl{position:absolute;inset:0;z-index:1;pointer-events:none}
-.kicker{font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#d4a24c}
+.kicker{font-size:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e0b25e}
 .rule{height:1px;background:linear-gradient(90deg,rgba(212,162,76,.7),rgba(212,162,76,0))}
 """
 
@@ -266,7 +299,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px)}
 
 def projects_header():
     """Abertura da seção: título sóbrio sobre a arte desfocada."""
-    w, h = 1400, 150
+    w, h = 1400, 170
     body = (f'<div class="bg"></div><canvas id="gl"></canvas><div class="in">'
             f'<div><p class="kicker">作品 &nbsp;·&nbsp; Projetos</p><h2>Projetos em destaque</h2>'
             f'<p class="sub">Seleção de trabalhos em inteligência artificial, dados e software.</p></div>'
@@ -274,8 +307,8 @@ def projects_header():
             + decor_js(w, h, [[1240, 40, 16], [1300, 112, 11]]))
     css = backdrop("center 30%", 12) + """
 .in{position:absolute;inset:0;padding:0 56px;display:flex;align-items:center;justify-content:space-between;z-index:2}
-h2{margin-top:8px;font-family:'Shippori Mincho',serif;font-size:38px;font-weight:800;color:#f3f4f6;letter-spacing:.01em}
-.sub{margin-top:6px;font-size:15.5px;color:#9aa4b2}
+h2{margin-top:8px;font-size:42px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
+.sub{margin-top:8px;font-size:21px;color:#c9d1db}
 .seal{width:44px;height:58px;border:1.5px solid #b91c1c;border-radius:3px;color:#dc2626;font-family:'Shippori Mincho',serif;
 font-size:17px;line-height:23px;text-align:center;padding-top:5px;margin-right:110px;opacity:.9}
 .line{position:absolute;left:56px;right:56px;bottom:0;z-index:2}
@@ -285,41 +318,41 @@ font-size:17px;line-height:23px;text-align:center;padding-top:5px;margin-right:1
 
 def project_card(slug, ic, title, desc, tags, badge, repo, index):
     """Card de projeto: superfície escura translúcida, tipografia limpa, um único acento dourado."""
-    w, h = 600, 318
+    w, h = 600, 340
     cat, kanji = EXTRA[slug]
     stars = repo.get("stargazers_count", 0)
     pushed = ago(repo["pushed_at"]) if repo.get("pushed_at") else ""
     chips = "".join(f'<span class="chip">{e(t)}</span>' for t, _ in tags)
-    chips += f'<span class="chip metric">{icon(badge[0], 15)}{e(badge[1])}</span>'
+    chips += f'<span class="chip metric">{icon(badge[0], 17)}{e(badge[1])}</span>'
     meta = f'Atualizado {e(pushed)}' if pushed else ""
     if stars:
         meta += f' &nbsp;·&nbsp; ★ {stars}'
     body = (f'<div class="bg"></div><article class="card"><span class="kanji">{kanji}</span>'
             f'<p class="kicker"><b>{index:02d}</b>&nbsp;&nbsp;{e(cat)}</p>'
             f'<h3>{e(title)}</h3><p class="desc">{e(desc)}</p><div class="chips">{chips}</div>'
-            f'<footer><span>{meta}</span><b>Ver repositório &nbsp;→</b></footer></article>')
+            f'<footer><span>{meta}</span><b>{e(CTA.get(slug, "Ver repositório"))} &nbsp;→</b></footer></article>')
     css = backdrop(f"{20 + index * 18}% 55%", 14) + """
 .card{position:absolute;inset:14px;padding:28px 30px 20px;border-radius:10px;background:rgba(13,18,27,.86);
 border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;z-index:2}
 .card::before{content:"";position:absolute;left:30px;top:0;width:56px;height:2px;background:#d4a24c}
 .kanji{position:absolute;right:22px;top:6px;font-family:'Shippori Mincho',serif;font-size:132px;font-weight:800;color:#fff;opacity:.045;line-height:1}
 .kicker b{color:#e5e7eb;font-weight:700}
-h3{margin-top:10px;font-size:29px;font-weight:700;color:#f3f4f6;letter-spacing:-.01em}
-.desc{margin-top:10px;font-size:17.5px;line-height:1.5;color:#a8b1bd;max-width:520px}
+h3{margin-top:10px;font-size:32px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
+.desc{margin-top:10px;font-size:20px;line-height:1.45;color:#c9d1db;max-width:540px}
 .chips{margin-top:auto;display:flex;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.12);
-font-size:14px;color:#d1d5db;white-space:nowrap}
+font-size:16px;font-weight:500;color:#e5e7eb;white-space:nowrap}
 .chip.metric{border-color:rgba(212,162,76,.55);color:#e8c07a}.chip.metric .icon{color:#d4a24c}
 footer{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;
-font-size:14px;color:#8b95a3}
-footer b{color:#d4a24c;font-weight:600}
+font-size:16px;color:#aab3bf}
+footer b{color:#e0b25e;font-weight:700}
 """
     return page(w, h, body, css)
 
 
 def activity_block(total, weeks, langs, recent):
     """Atividade: gráfico de contribuições, linguagens e commits recentes, em painéis limpos."""
-    w, h = 1400, 720
+    w, h = 1400, 770
     peak = max([d["contributionCount"] for wk in weeks for d in wk["contributionDays"]] or [0]) or 1
     cells, months, last = [], [], None
     for i, wk in enumerate(weeks):
@@ -353,31 +386,31 @@ def activity_block(total, weeks, langs, recent):
     css = backdrop("center 70%", 12) + """
 main{position:absolute;inset:44px 56px 40px;z-index:2}
 header{display:flex;justify-content:space-between;align-items:flex-end}
-h2{margin-top:8px;font-family:'Shippori Mincho',serif;font-size:34px;font-weight:800;color:#f3f4f6}
+h2{margin-top:8px;font-size:40px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
 .total{display:flex;align-items:center;gap:14px;text-align:left}
 .total b{font-size:44px;font-weight:700;color:#e8c07a;letter-spacing:-.02em}
-.total span{font-size:13.5px;line-height:1.35;color:#9aa4b2}
+.total span{font-size:17px;line-height:1.35;color:#c9d1db}
 .panel::before{display:none}
 .panel{position:relative;border-radius:10px;background:rgba(13,18,27,.86);border:1px solid rgba(255,255,255,.07);padding:22px 26px}
-.cal-p{margin-top:24px;height:220px}
-.cal{display:grid;grid-template-columns:40px 1fr}
-.days{display:grid;grid-template-rows:repeat(7,16px);gap:4px;margin-top:22px;font-size:12px;color:#7d8794;line-height:16px}
-.months{display:grid;grid-template-columns:repeat(53,1fr);font-size:12.5px;color:#7d8794;height:22px}.months span{white-space:nowrap}
+.cal-p{margin-top:24px;height:228px}
+.cal{display:grid;grid-template-columns:46px 1fr}
+.days{display:grid;grid-template-rows:repeat(7,16px);gap:4px;margin-top:24px;font-size:14px;color:#a3adba;line-height:16px}
+.months{display:grid;grid-template-columns:repeat(53,1fr);font-size:14.5px;color:#a3adba;height:24px}.months span{white-space:nowrap}
 .hm{display:grid;grid-template-columns:repeat(53,1fr);grid-template-rows:repeat(7,16px);gap:4px}
 .hm i,.legend i{display:block;border-radius:3px}
 .l0{background:#1c2330}.l1{background:#3d3420}.l2{background:#6b5223}.l3{background:#a87a2e}.l4{background:#e8b45a}
-.legend{position:absolute;right:26px;bottom:16px;display:flex;align-items:center;gap:5px;font-size:12.5px;color:#7d8794}.legend i{width:12px;height:12px}
+.legend{position:absolute;right:26px;bottom:16px;display:flex;align-items:center;gap:5px;font-size:14.5px;color:#a3adba}.legend i{width:12px;height:12px}
 .cols{margin-top:18px;display:grid;grid-template-columns:5fr 7fr;gap:18px}
-.cols .panel{height:282px;overflow:hidden;min-width:0}
-h4{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d4a24c;margin-bottom:6px}
-.lang{margin-top:14px}.lt{display:flex;justify-content:space-between;font-size:15px;color:#d1d5db}.lt b{font-weight:600;color:#e5e7eb}
+.cols .panel{height:318px;overflow:hidden;min-width:0}
+h4{font-size:15.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d4a24c;margin-bottom:6px}
+.lang{margin-top:14px}.lt{display:flex;justify-content:space-between;font-size:17.5px;color:#e5e7eb}.lt b{font-weight:600;color:#e5e7eb}
 .track{margin-top:7px;height:6px;border-radius:3px;background:#1c2330;overflow:hidden}.track i{display:block;height:100%;border-radius:3px;background:#d4a24c}
 ul{list-style:none;position:relative;margin-top:4px}
 ul::before{content:"";position:absolute;left:4px;top:16px;bottom:30px;width:1px;background:#2b3340}
-li{display:flex;gap:16px;margin-top:13px;position:relative;min-width:0}li>div{min-width:0}
+li{display:flex;gap:16px;margin-top:12px;position:relative;min-width:0}li>div{min-width:0}
 .pt{flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;border:1.5px solid #d4a24c;background:#0d121b}
-li p{font-size:15px;line-height:1.4;color:#a8b1bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-li b{color:#f3f4f6;font-weight:600}li span{font-size:12.5px;color:#7d8794}
+li p{font-size:17px;line-height:1.4;color:#c9d1db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+li b{color:#f8fafc;font-weight:600}li span{font-size:14.5px;color:#a3adba}
 """
     return page(w, h, body, css)
 
@@ -390,8 +423,8 @@ def footer():
     css = backdrop("center 62%", 6) + """
 .bg::after{background:linear-gradient(90deg,rgba(11,15,22,.92),rgba(11,15,22,.55) 50%,rgba(11,15,22,.92))}
 .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
-h3{margin-top:10px;font-family:'Shippori Mincho',serif;font-size:36px;font-weight:800;color:#f3f4f6}
-.sub{margin-top:6px;font-size:15.5px;color:#a8b1bd}
+h3{margin-top:10px;font-size:40px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
+.sub{margin-top:8px;font-size:21px;color:#c9d1db}
 """
     return page(w, h, body, css)
 
@@ -435,6 +468,8 @@ def main():
     pieces["projetos-abertura"] = projects_header()
     info = {r["name"]: r for r in repos} if langs else {}
     for i, (slug, ic, title, desc, tags, badge) in enumerate(PROJECTS, 1):
+        pieces[f"card-{slug}"] = project_card(slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
+    for i, (slug, ic, title, desc, tags, badge) in enumerate(MORE_PROJECTS, len(PROJECTS) + 1):
         pieces[f"card-{slug}"] = project_card(slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
     if cal and langs:
         pieces["atividade"] = activity_block(*cal, langs, recent or [])
