@@ -2,13 +2,13 @@
 
 <p><img src="assets/banner.webp" width="100%" alt="Pedro Alvim — 人工知能・開発 — Inteligência Artificial e Desenvolvimento de Software" /></p>
 
-<img src="assets/apresentacao.png" width="100%" alt="Residente em Inteligência Artificial · Pós-graduando em Ciência de Dados e IA · Estudante de ADS. Python, Machine Learning e Desenvolvimento de Software." />
+<picture><source media="(max-width: 768px)" srcset="assets/apresentacao-mobile.png" /><img src="assets/apresentacao.png" width="100%" alt="Residente em Inteligência Artificial · Pós-graduando em Ciência de Dados e IA · Estudante de ADS. Python, Machine Learning e Desenvolvimento de Software." /></picture>
 
 <a href="https://pedroalvimm.github.io"><img src="assets/link-portfolio.png" height="46" alt="Portfólio" /></a> <a href="https://www.linkedin.com/in/pedro-augusto-23b335199/"><img src="assets/link-linkedin.png" height="46" alt="LinkedIn" /></a> <a href="mailto:pedroreis55alvim@gmail.com"><img src="assets/link-email.png" height="46" alt="E-mail" /></a>
 
 <br /><br />
 
-<img src="assets/projetos-abertura.png" width="100%" alt="Projetos e atividades — GitHub de Pedro Alvim. Projetos em destaque" />
+<picture><source media="(max-width: 768px)" srcset="assets/projetos-abertura-mobile.png" /><img src="assets/projetos-abertura.png" width="100%" alt="Projetos e atividades — GitHub de Pedro Alvim. Projetos em destaque" /></picture>
 
 <a href="https://github.com/PedroAlvimm/Implementar-pipeline-VerificaAI"><picture><source media="(max-width: 768px)" srcset="assets/card-verificaai-mobile.png" /><img src="assets/card-verificaai.png" width="100%" alt="VerificaAI — checa informações em português com NLP (BERTimbau). Python, IA, 214 testes." /></picture></a>
 <a href="https://github.com/PedroAlvimm/rota-segura"><picture><source media="(max-width: 768px)" srcset="assets/card-rota-mobile.png" /><img src="assets/card-rota.png" width="100%" alt="Rota Segura — planeja a viagem Brasília → João Pessoa pela luz do dia. TypeScript, React, 2.490 km." /></picture></a>

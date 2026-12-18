@@ -276,13 +276,16 @@ const rnd=rand({w + h}),LC=[0xb91c1c,0x9a3412,0xc2410c];
 r.render(sc,cam);</script>""")
 
 
-def intro():
-    """Apresentação logo abaixo dos botões: vidro fosco claro sobre a arte do banner, para não ficar tudo escuro."""
+def intro(mobile=False):
+    """Apresentação logo abaixo do banner: vidro fosco claro sobre a arte, para não ficar tudo escuro.
+    No celular, cada título vai numa linha, com letras maiores."""
     # 160 px no mínimo: o Chrome headless corta capturas de janelas mais baixas.
-    w, h = 1400, 160
+    w, h = (800, 380) if mobile else (1400, 160)
+    sep = '<br>' if mobile else '<i>·</i>'
     body = ('<div class="art"></div><div class="glass"><p class="role">Residente em Inteligência Artificial'
-            '<i>·</i>Pós-graduando em Ciência de Dados e IA<i>·</i>Estudante de ADS</p>'
-            '<p class="stack">Python <b>•</b> Machine Learning <b>•</b> Desenvolvimento de Software</p></div>')
+            f'{sep}Pós-graduando em Ciência de Dados e IA{sep}Estudante de ADS</p>'
+            '<p class="stack">Python <b>•</b> Machine Learning ' + ('<br>' if mobile else '<b>•</b> ')
+            + 'Desenvolvimento de Software</p></div>')
     css = """
 .art{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#1a2230}
 .art::before{content:"";position:absolute;inset:-40px;background:url('%(art)s') center 38%%/cover;
@@ -295,17 +298,25 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px)}
 .stack{font-size:19px;font-weight:500;color:#e5e9ef;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .stack b{color:#d4a24c;font-weight:700;margin:0 8px}
 """ % {"art": (OUT / "banner.jpg").as_uri()}
+    if mobile:
+        css += """
+.glass{gap:26px;padding:0 32px;text-align:center}
+.role{font-size:33px;line-height:1.5;white-space:nowrap}
+.stack{font-size:26px;line-height:1.5;letter-spacing:.02em;white-space:nowrap}
+.stack b{margin:0 6px}
+"""
     return page(w, h, body, css)
 
 
-def projects_header():
-    """Abertura da seção: título sóbrio sobre a arte desfocada."""
-    w, h = 1400, 170
+def projects_header(mobile=False):
+    """Abertura da seção: título sóbrio sobre a arte desfocada. No celular, letras maiores."""
+    w, h = (800, 290) if mobile else (1400, 170)
+    leaves = [[700, 40, 16], [750, 120, 11]] if mobile else [[1240, 40, 16], [1300, 112, 11]]
     body = (f'<div class="bg"></div><canvas id="gl"></canvas><div class="in">'
             f'<div><p class="kicker">作品 &nbsp;·&nbsp; Projetos</p><h2>Projetos em destaque</h2>'
             f'<p class="sub">Seleção de trabalhos em inteligência artificial, dados e software.</p></div>'
             f'<div class="seal">開<br>発</div></div><div class="rule line"></div>'
-            + decor_js(w, h, [[1240, 40, 16], [1300, 112, 11]]))
+            + decor_js(w, h, leaves))
     css = backdrop("center 30%", 12) + """
 .in{position:absolute;inset:0;padding:0 56px;display:flex;align-items:center;justify-content:space-between;z-index:2}
 h2{margin-top:8px;font-size:42px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
@@ -313,6 +324,15 @@ h2{margin-top:8px;font-size:42px;font-weight:700;color:#f8fafc;letter-spacing:-.
 .seal{width:44px;height:58px;border:1.5px solid #b91c1c;border-radius:3px;color:#dc2626;font-family:'Shippori Mincho',serif;
 font-size:17px;line-height:23px;text-align:center;padding-top:5px;margin-right:110px;opacity:.9}
 .line{position:absolute;left:56px;right:56px;bottom:0;z-index:2}
+"""
+    if mobile:
+        css += """
+.in{padding:0 48px}
+.kicker{font-size:22px}
+h2{margin-top:12px;font-size:54px}
+.sub{margin-top:14px;font-size:29px;line-height:1.4;max-width:600px}
+.seal{width:56px;height:74px;font-size:22px;line-height:29px;margin-right:0;align-self:flex-start;margin-top:48px}
+.line{left:48px;right:48px}
 """
     return page(w, h, body, css)
 
@@ -497,7 +517,9 @@ def main():
         repos = []
     pieces = {f"link-{slug}": link_pill(slug, label) for slug, label in LINKS}
     pieces["apresentacao"] = intro()
+    pieces["apresentacao-mobile"] = intro(mobile=True)
     pieces["projetos-abertura"] = projects_header()
+    pieces["projetos-abertura-mobile"] = projects_header(mobile=True)
     info = {r["name"]: r for r in repos} if langs else {}
     for i, (slug, ic, title, desc, tags, badge) in enumerate(PROJECTS + MORE_PROJECTS, 1):
         args = (slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
