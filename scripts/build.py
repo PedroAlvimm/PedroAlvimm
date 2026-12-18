@@ -430,6 +430,50 @@ h3{margin-top:10px;font-size:40px;font-weight:700;color:#f8fafc;letter-spacing:-
     return page(w, h, body, css)
 
 
+# ---------------------------------------------------------------- versão clara
+# Para quem usa o GitHub no tema claro: papel e tinta. O README troca a imagem com <picture>
+# e prefers-color-scheme. Cada peça é a mesma página com estas regras por cima.
+LIGHT_CSS = """
+.bg{background:#f4efe4;border-color:#e2d8c6}
+.bg::before{filter:blur(16px) saturate(.55) brightness(1.25) contrast(.8);opacity:.35}
+.bg::after,.bg::after{background:linear-gradient(180deg,rgba(248,244,236,.80),rgba(244,239,228,.93))!important}
+.kicker,h4{color:#9a5b12!important}
+.rule{background:linear-gradient(90deg,rgba(154,91,18,.55),rgba(154,91,18,0))}
+h2,h3{color:#1c1917!important}
+.sub{color:#57534e!important}
+.card{background:rgba(255,252,246,.94);border-color:#e4dccd;box-shadow:0 8px 24px rgba(68,52,30,.10)}
+.card::before{background:#b7791f}
+.kanji{color:#1c1917;opacity:.06}
+.kicker b{color:#1c1917}
+.desc{color:#44403c}
+.chip{border-color:#d9cfbe;color:#292524}
+.chip.metric{border-color:rgba(183,121,31,.6);color:#8a4f0e}.chip.metric .icon{color:#b7791f}
+footer{border-top-color:#e7dfd1;color:#78716c}
+footer b{color:#9a5b12}
+.seal{border-color:#b91c1c;color:#b91c1c}
+.panel{background:rgba(255,252,246,.94);border-color:#e4dccd}
+.total b{color:#9a5b12}.total span{color:#57534e}
+.days,.months,.legend{color:#78716c}
+.l0{background:#ebe4d6}.l1{background:#f1d9a8}.l2{background:#e3b562}.l3{background:#c98a2c}.l4{background:#9a5b12}
+.lt{color:#292524}.lt b{color:#1c1917}
+.track{background:#ebe4d6}.track i{background:#b7791f}
+ul::before{background:#ddd3c2}
+.pt{border-color:#b7791f;background:#fffaf0}
+li p{color:#44403c}li b{color:#1c1917}li span{color:#78716c}
+.btn{background:#fffaf0;border-color:#ddd3c2;color:#1c1917}.btn svg{color:#b7791f}
+.art{background:#efe7d8}.art::before{filter:blur(18px) saturate(.7) brightness(1.15);opacity:.55}
+.glass{background:linear-gradient(180deg,rgba(255,252,246,.72),rgba(255,250,240,.60));border-color:rgba(120,100,70,.22);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.role{color:#1c1917;text-shadow:none}.role i{color:#b7791f}
+.stack{color:#44403c;text-shadow:none}.stack b{color:#b7791f}
+"""
+
+
+def light(piece):
+    w, h, doc = piece
+    return w, h, doc.replace("</style>", LIGHT_CSS + "</style>", 1)
+
+
 # ---------------------------------------------------------------- render
 def chrome():
     for c in (os.environ.get("CHROME"), "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
@@ -478,6 +522,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for name, piece in pieces.items():
             shoot(browser, tmp, name, piece)
+            shoot(browser, tmp, f"{name}-light", light(piece))
 
 
 if __name__ == "__main__":
