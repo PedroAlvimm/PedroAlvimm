@@ -317,36 +317,67 @@ font-size:17px;line-height:23px;text-align:center;padding-top:5px;margin-right:1
     return page(w, h, body, css)
 
 
-def project_card(slug, ic, title, desc, tags, badge, repo, index):
-    """Card de projeto: superfície escura translúcida, tipografia limpa, um único acento dourado."""
-    w, h = 600, 340
+# miniatura da tela de cada projeto (assets/thumbs); sem captura, o card mostra o ideograma do projeto
+THUMBS = {"verificaai": "verificaai.webp", "sorteio": "sorteio.webp", "notas": "notas.webp", "batalha": "batalha.webp"}
+PROPOSALS = {"acessibus", "campus", "academia"}  # ideias ainda sem código: ficam num bloco à parte
+
+
+def project_card(slug, ic, title, desc, tags, badge, repo, index, mobile=False):
+    """Card de projeto em uma linha inteira: texto à esquerda e miniatura à direita.
+    mobile=True gera a versão para telas estreitas: miniatura em cima e letras maiores."""
+    w, h = (800, 760) if mobile else (1400, 380)
     cat, kanji = EXTRA[slug]
     stars = repo.get("stargazers_count", 0)
     pushed = ago(repo["pushed_at"]) if repo.get("pushed_at") else ""
     chips = "".join(f'<span class="chip">{e(t)}</span>' for t, _ in tags)
-    chips += f'<span class="chip metric">{icon(badge[0], 17)}{e(badge[1])}</span>'
+    chips += f'<span class="chip metric">{icon(badge[0], 20 if mobile else 17)}{e(badge[1])}</span>'
     meta = f'Atualizado {e(pushed)}' if pushed else ""
     if stars:
         meta += f' &nbsp;·&nbsp; ★ {stars}'
-    body = (f'<div class="bg"></div><article class="card"><span class="kanji">{kanji}</span>'
+    if slug in THUMBS:
+        thumb = f'<div class="thumb"><img src="{(OUT / "thumbs" / THUMBS[slug]).as_uri()}" alt=""></div>'
+    else:
+        thumb = f'<div class="thumb ph"><span>{kanji}</span></div>'
+    body = (f'<div class="bg"></div><article class="card">{thumb}<div class="txt">'
             f'<p class="kicker"><b>{index:02d}</b>&nbsp;&nbsp;{e(cat)}</p>'
             f'<h3>{e(title)}</h3><p class="desc">{e(desc)}</p><div class="chips">{chips}</div>'
-            f'<footer><span>{meta}</span><b>{e(CTA.get(slug, "Ver repositório"))} &nbsp;→</b></footer></article>')
-    css = backdrop(f"{20 + index * 18}% 55%", 14) + """
-.card{position:absolute;inset:14px;padding:28px 30px 20px;border-radius:10px;background:rgba(13,18,27,.86);
-border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;z-index:2}
-.card::before{content:"";position:absolute;left:30px;top:0;width:56px;height:2px;background:#d4a24c}
-.kanji{position:absolute;right:22px;top:6px;font-family:'Shippori Mincho',serif;font-size:132px;font-weight:800;color:#fff;opacity:.045;line-height:1}
+            f'<footer><span>{meta}</span><b>{e(CTA.get(slug, "Ver repositório"))} &nbsp;→</b></footer></div></article>')
+    css = backdrop(f"{20 + index * 7}% 55%", 14) + """
+.card{position:absolute;inset:14px;border-radius:10px;background:rgba(13,18,27,.86);border:1px solid rgba(255,255,255,.07);
+box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;overflow:hidden;z-index:2}
+.card::before{content:"";position:absolute;left:36px;top:0;width:64px;height:2px;background:#d4a24c;z-index:3}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;padding:34px 40px 24px}
 .kicker b{color:#e5e7eb;font-weight:700}
-h3{margin-top:10px;font-size:32px;font-weight:700;color:#f8fafc;letter-spacing:-.015em}
-.desc{margin-top:10px;font-size:20px;line-height:1.45;color:#c9d1db;max-width:540px}
-.chips{margin-top:auto;display:flex;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.12);
-font-size:16px;font-weight:500;color:#e5e7eb;white-space:nowrap}
+h3{margin-top:10px;color:#f8fafc;font-weight:700;letter-spacing:-.015em}
+.desc{margin-top:10px;line-height:1.45;color:#c9d1db}
+.chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.14);
+font-weight:500;color:#e5e7eb;white-space:nowrap}
 .chip.metric{border-color:rgba(212,162,76,.55);color:#e8c07a}.chip.metric .icon{color:#d4a24c}
-footer{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;
-font-size:16px;color:#aab3bf}
+footer{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;color:#aab3bf}
 footer b{color:#e0b25e;font-weight:700}
+.thumb{position:relative;flex:none;overflow:hidden;background:#0b0f16}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(212,162,76,.35)}
+.thumb.ph{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(212,162,76,.16),rgba(11,15,22,.0) 70%),#0f141d}
+.thumb.ph span{font-family:'Shippori Mincho',serif;font-weight:800;color:#d4a24c;opacity:.55;line-height:1}
+"""
+    if mobile:
+        css += """
+.card{flex-direction:column}
+.thumb{height:330px;width:100%}.thumb::after{box-shadow:inset 0 -1px 0 rgba(212,162,76,.45)}
+.thumb.ph span{font-size:170px}
+.txt{padding:30px 36px 24px}
+.kicker{font-size:22px}h3{font-size:50px}.desc{font-size:29px}
+.chip{font-size:23px}footer{font-size:23px}
+"""
+    else:
+        css += """
+.card{flex-direction:row-reverse}
+.thumb{width:540px;height:100%}.thumb::after{box-shadow:inset 1px 0 0 rgba(212,162,76,.45)}
+.thumb.ph span{font-size:190px}
+.kicker{font-size:18px}h3{font-size:44px}.desc{font-size:25px;max-width:700px}
+.chip{font-size:19px}footer{font-size:19px}
 """
     return page(w, h, body, css)
 
@@ -468,10 +499,10 @@ def main():
     pieces["apresentacao"] = intro()
     pieces["projetos-abertura"] = projects_header()
     info = {r["name"]: r for r in repos} if langs else {}
-    for i, (slug, ic, title, desc, tags, badge) in enumerate(PROJECTS, 1):
-        pieces[f"card-{slug}"] = project_card(slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
-    for i, (slug, ic, title, desc, tags, badge) in enumerate(MORE_PROJECTS, len(PROJECTS) + 1):
-        pieces[f"card-{slug}"] = project_card(slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
+    for i, (slug, ic, title, desc, tags, badge) in enumerate(PROJECTS + MORE_PROJECTS, 1):
+        args = (slug, ic, title, desc, tags, badge, info.get(REPOS[slug], {}), i)
+        pieces[f"card-{slug}"] = project_card(*args)
+        pieces[f"card-{slug}-mobile"] = project_card(*args, mobile=True)
     if cal and langs:
         pieces["atividade"] = activity_block(*cal, langs, recent or [])
     pieces["rodape"] = footer()
